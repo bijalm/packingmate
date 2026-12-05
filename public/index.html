@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#244f46">
+  <meta name="description" content="A little planning. A lighter departure. Build your personal travel packing checklist with PackMate.">
+  <title>PackMate — Ready for the journey</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header shell">
+    <a class="brand" href="./" aria-label="PackMate home"><span class="brand-mark" aria-hidden="true">P<span>↗</span></span>PackMate<span class="brand-dot">.</span></a>
+    <span class="header-note"><span aria-hidden="true">◌</span> Less packing stress. More adventure.</span>
+  </header>
+  <main id="main" class="shell">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><p class="eyebrow"><span></span> YOUR NEXT ADVENTURE, ORGANIZED</p>
+        <h1 id="hero-title">Big plans.<br>One <em>little list.</em></h1>
+        <p class="intro">From city breaks to mountain trails, take what you need.<br class="desktop-break"> Tell us about your trip. We’ll help with the packing.</p>
+        <p class="hero-caption"><span aria-hidden="true">↗</span> Made for wherever you’re headed.</p>
+      </div>
+      <div class="travel-art" aria-hidden="true">
+        <svg viewBox="0 0 430 300" role="presentation">
+          <defs><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#d6dfd2" stroke-width=".7"/></pattern></defs>
+          <rect x="25" y="12" width="375" height="270" rx="135" fill="#e8edde"/>
+          <rect x="25" y="12" width="375" height="270" rx="135" fill="url(#grid)"/>
+          <circle cx="326" cy="76" r="27" fill="#eccb83"/>
+          <path d="M49 231L126 114l53 80 35-47 77 93" fill="#b5c7ad"/>
+          <path d="M100 153l26-39 26 40-24-8z" fill="#faf9ef"/>
+          <path d="M56 243c65-35 157-32 229 4" fill="none" stroke="#7b9b7c" stroke-width="2"/>
+          <path d="M275 49c-86-22-79 51-33 62 104 25 70 130 129 94" fill="none" stroke="#648777" stroke-width="2" stroke-dasharray="5 6"/>
+          <g transform="rotate(12 276 179)"><rect x="244" y="111" width="58" height="31" rx="9" fill="none" stroke="#254f46" stroke-width="8"/><rect x="216" y="134" width="114" height="125" rx="18" fill="#28564b"/><path d="M239 145v101m67-101v101" stroke="#487367" stroke-width="5"/><rect x="251" y="171" width="45" height="32" rx="4" fill="#f0c785"/><path d="M261 187h23m-17-6 11 12" stroke="#8e663c" stroke-width="2"/><circle cx="240" cy="264" r="6" fill="#203e37"/><circle cx="309" cy="264" r="6" fill="#203e37"/></g>
+          <g transform="rotate(-17 150 231)"><rect x="120" y="197" width="51" height="69" rx="5" fill="#ce795a"/><circle cx="145" cy="225" r="13" fill="none" stroke="#f5d5aa" stroke-width="1.5"/><ellipse cx="145" cy="225" rx="6" ry="13" fill="none" stroke="#f5d5aa"/><path d="M132 225h26m-21 25h17" stroke="#f5d5aa" stroke-width="1.5"/></g>
+          <path d="M339 167l33-22-14 36-5-15-14 1z" fill="#fbfaf3" stroke="#789483" stroke-width="1.5"/>
+          <path d="M353 166l19-21" stroke="#789483" stroke-width="1.5"/>
+        </svg>
+        <span class="art-label">THE WORLD IS CALLING</span>
+      </div>
+    </section>
+
+    <p id="storage-warning" class="notice" role="status" hidden>Browser storage is unavailable. You can keep packing, but your changes cannot be saved for a refresh.</p>
+    <div class="workspace">
+      <section class="trip-card panel" aria-labelledby="trip-heading">
+        <div class="section-kicker">01 / THE PLAN</div>
+        <h2 id="trip-heading">Where to next?</h2>
+        <p class="muted">A few details. A list that fits your trip.</p>
+        <form id="trip-form" novalidate>
+          <div class="field"><label for="duration">How many days?</label><div class="duration-wrap"><input id="duration" name="durationDays" type="text" inputmode="numeric" autocomplete="off" placeholder="e.g. 5" required aria-describedby="duration-hint duration-error"><span aria-hidden="true">days</span></div><small id="duration-hint">Anywhere from 1 to 30 days.</small><p id="duration-error" class="error" hidden></p></div>
+          <div class="field"><label for="trip-type">What’s the occasion?</label><select id="trip-type" name="tripType" required aria-describedby="trip-type-error"><option value="">Choose your trip type</option><option>Beach</option><option>City</option><option>Hiking</option><option>Business</option></select><p id="trip-type-error" class="error" hidden></p></div>
+          <div class="field"><label for="weather">What’s the forecast?</label><select id="weather" name="weather" required aria-describedby="weather-error"><option value="">Choose expected weather</option><option>Hot</option><option>Mild</option><option>Cold</option></select><p id="weather-error" class="error" hidden></p></div>
+          <button class="button primary generate" type="submit">Generate my list <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="local-note"><span aria-hidden="true">⌂</span><p>Your list stays in this browser.<br>No account. Just you and your next trip.</p></div>
+      </section>
+
+      <section class="list-card panel" aria-labelledby="list-heading">
+        <div class="list-header"><div><div class="section-kicker">02 / THE ESSENTIALS</div><h2 id="list-heading">Your packing list</h2></div><span id="item-count" class="count-badge">0 items</span></div>
+        <p id="trip-summary" class="muted">A fresh start for your next getaway.</p>
+        <div class="progress-block"><div class="progress-label"><span id="packed-count">0 of 0 packed</span><strong id="progress-text">0%</strong></div><progress id="progress" max="100" value="0" aria-label="Packing progress">0%</progress></div>
+        <div id="empty-state" class="empty-state"><span class="empty-icon" aria-hidden="true">✧</span><h3>A little preparation.<br>A lot of possibility.</h3><p>Add your trip details and generate a list.<br>Your next adventure starts here.</p></div>
+        <div id="checklist"></div>
+        <section id="custom-section" class="custom-section" hidden aria-labelledby="custom-heading"><h3 id="custom-heading">Something else coming along?</h3><p class="muted">Make room for your own essentials.</p>
+          <form id="custom-form" novalidate><div class="custom-fields">
+            <div class="field"><label for="item-name">Item name</label><input id="item-name" name="name" placeholder="e.g. A good book" required aria-describedby="item-name-error"><p id="item-name-error" class="error" hidden></p></div>
+            <div class="field"><label for="item-category">Category</label><select id="item-category" name="category" required aria-describedby="item-category-error"><option value="">Choose category</option><option>Clothing</option><option>Footwear</option><option>Toiletries</option><option>Documents</option><option>Accessories</option></select><p id="item-category-error" class="error" hidden></p></div>
+            <div class="field quantity-field"><label for="item-quantity">Quantity</label><input id="item-quantity" name="quantity" type="text" inputmode="numeric" value="1" required aria-describedby="item-quantity-error"><p id="item-quantity-error" class="error" hidden></p></div>
+          </div><button type="submit" class="button secondary">+ Add item</button></form>
+        </section>
+      </section>
+    </div>
+    <p id="announcement" class="sr-only" role="status" aria-live="polite"></p>
+  </main>
+  <footer class="shell"><span>Pack light. Go far.</span><p>Made for the journey <span aria-hidden="true">↗</span></p></footer>
+  <dialog id="replace-dialog" aria-labelledby="dialog-heading" aria-describedby="dialog-description"><form method="dialog"><div class="section-kicker">A NEW ADVENTURE</div><h2 id="dialog-heading">Start a fresh list?</h2><p id="dialog-description">This replaces your current checklist. Custom items, removals and packed states will be discarded.</p><div class="dialog-actions"><button value="cancel" class="button secondary" autofocus>Keep current list</button><button value="replace" class="button primary">Replace list</button></div></form></dialog>
+  <noscript><p class="notice shell">PackMate needs JavaScript enabled to generate and save your packing list.</p></noscript>
+</body>
+</html>

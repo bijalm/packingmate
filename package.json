@@ -1,0 +1,12 @@
+{
+  "name": "packmate",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test",
+    "check": "node --check public/app.js && node --check public/domain.js && node --check public/storage.js"
+  },
+  "engines": { "node": ">=22" }
+}
