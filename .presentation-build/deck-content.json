@@ -1,0 +1,317 @@
+[
+  {
+    "slide": 1,
+    "text": [
+      "1",
+      "PACKMATE",
+      "Spec-driven development\nand deployment",
+      "A step-by-step case study",
+      "Approved requirements, implementation, test evidence\nand a controlled release plan"
+    ],
+    "notes": "Purpose: explain the actual PackMate process and the planned deployment gate. Sources: SPEC.md, README.md, application and test files, project conversation. At the last audit 74 tests passed. Current local commit: 4dd9caa. No Vercel deployment is claimed or performed by creating this deck."
+  },
+  {
+    "slide": 2,
+    "text": [
+      "The PackMate workflow",
+      "2",
+      "01",
+      "Draft",
+      "Initial SPEC.md",
+      "02",
+      "Clarify",
+      "Five essential questions",
+      "03",
+      "Approve",
+      "Testable business rules",
+      "04",
+      "Update scope",
+      "GitHub and Vercel",
+      "05",
+      "Design",
+      "Static app and schema",
+      "06",
+      "Implement",
+      "Scoped browser features",
+      "07",
+      "Test",
+      "Automated evidence",
+      "08",
+      "Audit and fix",
+      "Regression verified",
+      "09",
+      "Release",
+      "Pending approval",
+      "The specification remained the reference throughout implementation and review"
+    ],
+    "notes": "Nine steps organize the project history. Steps 1 through 8 were carried out. Step 9 is a planned release, still subject to deployment approval. Requirements were reviewed before application code was written. The public-hosting requirement was added to SPEC.md before implementation."
+  },
+  {
+    "slide": 3,
+    "text": [
+      "Define the product before writing code",
+      "STEP 01 / DRAFT",
+      "3",
+      "Inputs",
+      "1\u201330 travel days\nBeach, City, Hiking or Business\nHot, Mild or Cold",
+      "Outputs",
+      "Categorized checklist\nRecommended quantities\nPacking progress",
+      "Initial requirements",
+      "Daily clothing, activity additions, weather\nrules and saved state",
+      "Scope boundaries",
+      "One saved list per browser. No accounts,\nlive weather, cloud sync or AI\nrecommendations"
+    ],
+    "notes": "Source: original and current SPEC.md. Initial inputs: duration 1\u201330, Beach/City/Hiking/Business, Hot/Mild/Cold. Outputs: categorized checklist, quantities, percentage progress. Initial scope excluded accounts, multiple saved trips, cloud storage, live weather and AI recommendations."
+  },
+  {
+    "slide": 4,
+    "text": [
+      "Resolve ambiguity with five questions",
+      "STEP 02 / CLARIFY",
+      "4",
+      "1. Essentials",
+      "Agree the base items and five categories",
+      "2. Quantities and weather",
+      "Default to one. Hot replaces the daily shirts",
+      "3. Custom items",
+      "Require name, category and whole-number quantity",
+      "4. Replacement",
+      "Confirm before discarding edits and packed state",
+      "5. Storage and usability",
+      "Save in this browser. Set measurable viewport checks"
+    ],
+    "notes": "Source: conversation clarification round. User approved default categories and essentials; quantity 1 for unspecified items; Hot replaces Shirts with Lightweight shirts; custom item name/category/positive integer quantity; duplicate matching after trim/lowercase; destructive regeneration confirmation; browser/device persistence; viewport and keyboard requirements. These decisions preceded the document update and implementation."
+  },
+  {
+    "slide": 5,
+    "text": [
+      "Turn decisions into observable behavior",
+      "STEP 03 / APPROVE",
+      "5",
+      "Input validation",
+      "AC-01: accept 1 and 30. Reject 0, 1.5 and 31",
+      "Weather recommendation",
+      "AC-05: Hot includes Lightweight shirts and Sunscreen",
+      "Progress calculation",
+      "AC-08: 1 of 3 = 33%. 2 of 3 = 67%",
+      "Regeneration",
+      "AC-11: cancel preserves the list. Confirm resets it",
+      "Acceptance criteria became both an implementation guide and a review checklist"
+    ],
+    "notes": "Source: SPEC.md AC-01, AC-05, AC-08, AC-11. Examples demonstrate how ambiguous requirements became objectively testable. Progress is packed entry count divided by all entries, rounded to nearest whole percent with half up. A quantity of 7 still counts as one checklist entry."
+  },
+  {
+    "slide": 6,
+    "text": [
+      "Record the hosting change in the specification",
+      "STEP 04 / UPDATE SCOPE",
+      "6",
+      "New delivery requirements",
+      "Maintain code and SPEC.md in GitHub. Host\na public HTTPS website on Vercel",
+      "Automatic deployment",
+      "Pushes to main should trigger deployment.\nSuccessful releases keep the production\nURL",
+      "Preserved application scope",
+      "HTML, CSS and JavaScript. No backend,\ndatabase, serverless functions or paid APIs",
+      "Browser-local data",
+      "Each browser profile and origin owns its list.\nSharing the URL shares the app only"
+    ],
+    "notes": "Source: user request to add public hosting, followed by SPEC.md Technical Constraints and Deployment, Persistence, AC-13 through AC-16 and revised Out of Scope. Public hosting was added before code implementation. Sharing the website URL never shares a packing list. main is the intended production branch, configured later in Vercel project settings."
+  },
+  {
+    "slide": 7,
+    "text": [
+      "Choose architecture that matches the scope",
+      "STEP 05 / DESIGN",
+      "7",
+      "Browser interface",
+      "HTML and CSS\nAccessible forms and\nchecklist",
+      "Packing rules",
+      "domain.js\nValidation, generation\nand progress",
+      "Saved state",
+      "storage.js\nVersioned localStorage\nOne current packing state",
+      "formInputs",
+      "Current valid form values",
+      "generatedFor",
+      "Inputs that produced the existing list"
+    ],
+    "notes": "Source: SPEC.md Suggested Data Schema, public/domain.js, public/storage.js, public/app.js. PackingState: schemaVersion, formInputs, generatedFor, items. PackingItem: id, name, category, quantity, isPacked, source, recommendationKey. Separate formInputs and generatedFor prevents edited form values from relabeling an existing list. Progress is derived rather than persisted."
+  },
+  {
+    "slide": 8,
+    "text": [
+      "Implement features with traceable ownership",
+      "STEP 06 / IMPLEMENT",
+      "8",
+      "domain.js",
+      "AC-01\u201305, AC-08: input validation and packing rules",
+      "app.js",
+      "AC-06\u201307, AC-11: item actions and replacement flow",
+      "storage.js",
+      "AC-09, AC-12, AC-14: saved state and safe recovery",
+      "HTML and CSS",
+      "AC-10: labeled controls and responsive travel interface",
+      "The implementation stays within the documented feature set"
+    ],
+    "notes": "Source: public/domain.js, public/app.js, public/storage.js, index.html, styles.css and vercel.json. Each module has clear responsibility. Tests are separate from public output. No external runtime dependencies. The visual design uses forest green, ivory, travel illustration and responsive layout. No application code is changed by this presentation."
+  },
+  {
+    "slide": 9,
+    "text": [
+      "A concrete example makes the rules visible",
+      "9",
+      "3 days / Beach / Hot",
+      "Lightweight shirts",
+      "\u00d73",
+      "Socks (pairs)",
+      "\u00d73",
+      "Underwear (sets)",
+      "\u00d73",
+      "Swimsuit",
+      "\u00d71",
+      "Sunscreen",
+      "\u00d71",
+      "Toothbrush",
+      "\u00d71",
+      "Toothpaste",
+      "\u00d71",
+      "Travel documents",
+      "\u00d71",
+      "Phone charger",
+      "\u00d71",
+      "9 checklist entries. Packing all 3 shirts checks one entry, so progress becomes 11%"
+    ],
+    "notes": "Source: SPEC.md generation tables. A 3-day Beach/Hot trip produces 9 entries: Lightweight shirts \u00d73, Socks (pairs) \u00d73, Underwear (sets) \u00d73, Toothbrush \u00d71, Toothpaste \u00d71, Travel documents \u00d71, Phone charger \u00d71, Swimsuit \u00d71, Sunscreen \u00d71. One packed entry out of nine is 11%, regardless of quantity. This is a rule illustration, not a screenshot."
+  },
+  {
+    "slide": 10,
+    "text": [
+      "Build evidence at four test layers",
+      "STEP 07 / TEST",
+      "10",
+      "60",
+      "Domain",
+      "Exact packing rules,\nboundary validation,\nprogress and\nreplacement",
+      "5",
+      "Controller",
+      "Real event handlers\nwith a DOM test\ndouble",
+      "7",
+      "Storage",
+      "Round trips, isolation,\ninvalid data and\nstorage failures",
+      "2",
+      "Static hosting",
+      "HTTP assets, local\nreferences and public\noutput checks",
+      "74 tests passed in the latest audit. Browser and deployment checks remain separate"
+    ],
+    "notes": "Source: test/domain.test.js (60 tests), test/app.test.js (5), test/storage.test.js (7), test/static.test.js (2). Total 74 after the final audit. Domain scenarios cover 4 trip types \u00d7 3 weather options \u00d7 3 durations = 36 exact-output tests, plus validation and state rules. Controller tests use a small DOM double, not a real browser engine. npm run check validates browser module syntax."
+  },
+  {
+    "slide": 11,
+    "text": [
+      "Use the specification to find and fix a defect",
+      "STEP 08 / AUDIT AND FIX",
+      "11",
+      "Requirement: reject fractional durations and quantities",
+      "\"1.0000000000000001\" became 1 during conversion",
+      "Reproduce",
+      "Confirm the invalid\nvalue was accepted",
+      "Test",
+      "Add a regression test\nthat fails",
+      "Fix",
+      "Check precision before\naccepting an integer",
+      "Verify",
+      "Rerun the complete\nsuite: 74 passed"
+    ],
+    "notes": "Source: public/domain.js positiveInteger and test/domain.test.js regression test named reject fractional strings even when floating-point conversion rounds them to integers. Reproduced duration 1.0000000000000001 and quantity 2.0000000000000001 incorrectly accepted due to Number rounding. New regression failed before the code change, passed after it. All 74 tests, syntax checks and whitespace checks then passed. Requirements were unchanged."
+  },
+  {
+    "slide": 12,
+    "text": [
+      "Report verified behavior and remaining gaps",
+      "12",
+      "12",
+      "Criteria with local passing\nevidence",
+      "AC-01\u201309, AC-11, AC-12 and AC-16",
+      "4",
+      "Criteria needing further verification",
+      "AC-10: browser layout and keyboard\nAC-13\u201315: production and deployment",
+      "Source is now committed locally. Remote deployment behavior remains unverified"
+    ],
+    "notes": "Source: acceptance audit in the conversation and current git state. AC-01\u201309, AC-11, AC-12 and AC-16 have local passing evidence: 12 criteria. AC-10 needs complete 320/1280 keyboard/layout checks. AC-13 needs public HTTPS access. AC-14 needs real production-profile isolation checks. AC-15 needs verified remote source and deployment behavior. During the audit source was untracked. At presentation creation it is committed locally as 4dd9caa. GitHub push and Vercel deployment were not verified. No full-browser or production coverage is implied by passing controller tests."
+  },
+  {
+    "slide": 13,
+    "text": [
+      "Prepare the deployment pipeline",
+      "STEP 09 / RELEASE PLAN",
+      "13",
+      "1",
+      "GitHub main",
+      "Approved source and\nSPEC.md",
+      "2",
+      "Build checks",
+      "npm test\nnpm run check",
+      "3",
+      "Static output",
+      "Publish public/\nNo runtime backend",
+      "4",
+      "Production URL",
+      "Public HTTPS\nBrowser-local lists",
+      "Planned behavior: successful pushes update the stable URL. Failed builds retain the last release"
+    ],
+    "notes": "Source: vercel.json, package.json and SPEC.md Technical Constraints and Deployment, AC-13\u201316. Config: framework null, buildCommand npm test && npm run check, outputDirectory public. main production branch and repository connection must be configured in Vercel. The build command must pass before a new production deployment succeeds. Failed deployments are expected to preserve the previous successful site, but this has not been verified live. This diagram shows a planned flow, not a completed deployment."
+  },
+  {
+    "slide": 14,
+    "text": [
+      "Complete release checks before deployment",
+      "14",
+      "Local verification",
+      "Finish keyboard, focus and 320px/1280px layout checks",
+      "Release approval",
+      "Confirm permission before pushing or deploying",
+      "GitHub and Vercel",
+      "Verify remote commit, Git connection and main branch",
+      "Production verification",
+      "Check public access, isolated lists and automatic updates",
+      "Also verify that a failed deployment preserves the last successful production site"
+    ],
+    "notes": "Source: remaining audit gaps and user instruction not to deploy. Current local commit 4dd9caa contains application source, tests, SPEC.md and configuration. No remote push, Vercel project setup, public access verification or failure-retention test was performed for this presentation. Recheck current repository and hosting state before any future action. Pushing main may trigger deployment once integration is active, so obtain release approval first."
+  },
+  {
+    "slide": 15,
+    "text": [
+      "A repeatable spec-driven process",
+      "15",
+      "For each change",
+      "01",
+      "Update and approve the specification",
+      "02",
+      "Implement the documented behavior",
+      "03",
+      "Test the rules and record acceptance evidence",
+      "04",
+      "Fix defects, then rerun checks",
+      "05",
+      "Approve release and verify the deployed website",
+      "Local commands: npm start npm test npm run check"
+    ],
+    "notes": "Synthesis of the PackMate project process. Requirements preceded code. Clarifications became business rules and measurable acceptance criteria. The hosting change was added to the specification before implementation. Implementation was traced to modules and tests. An audit led to a regression test, validation fix and successful rerun. Deployment remains a distinct, approval-controlled step. Local commands: npm start, npm test, npm run check. README.md includes full local instructions."
+  },
+  {
+    "slide": 16,
+    "text": [
+      "Project evidence and presentation notes",
+      "16",
+      "Requirements",
+      "SPEC.md: generation, editing, storage, AC-01\u201316",
+      "Implementation",
+      "public/domain.js, app.js, storage.js, index.html and styles.css",
+      "Verification",
+      "test/domain.test.js, app.test.js, storage.test.js and static.test.js",
+      "Delivery preparation",
+      "README.md, package.json, vercel.json and local commit 4dd9caa",
+      "Speaker notes provide slide-level sources and distinguish observed results from planned behavior"
+    ],
+    "notes": "Project files were read from C:/Users/02bij/packingmate. Git history checked while creating the deck: 466833e Update specification file; 67f4d35 Merge GitHub initial commit with local specification; 4dd9caa Implement and validate PackMate v1. Test outcomes are from the completed audit in this conversation. The presentation describes the current local project and the future release plan. No external asset or external source is required to understand the deck."
+  }
+]
