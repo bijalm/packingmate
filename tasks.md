@@ -15,15 +15,15 @@
 
 **R1 hardening authorized; production release still blocked by verification/configuration gates.** [Release plan](docs/release-m3.md), [criterion register](docs/release-m3-criteria.md). Owner authorized minimum R1 retention hardening before full M3 verification. This permits only partial V2-30 implementation against implemented prerequisites; it never permits a verified/full release claim. This scoped track preserves all 30 V2 tasks, their dependencies/statuses and historical V1 tasks. Only release-critical portions of later milestones are implemented in this R1 track; remaining work is preserved. R1 tasks are a separate proposed operational sequence, not part of the existing V2 machine-audited DAG. Completion requires explicit evidence; contributions do not certify entire later V2 tasks. The owner authorized this R1 scope, deferring the decorative suitcase/3D work; production actions need separate approval.
 
-### R1-01 ? Approve scope and inventory candidate
+### R1-01 - Approve scope and inventory candidate
 
 - **Implementation:** in progress. **Verification:** partial. Scope/hardening approved and criterion inventory verified; reviewed source snapshot prepared for authorized feature-branch checkpoint; final owner release review remains open. See docs/acceptance-v2.md.
-- **Criteria:** all applicable IDs in the R1 register; V2-AC-DEPLOY-01?03. **Dependencies:** this assessment and owner R1 scope approval; M3 implementation checkpoint.
+- **Criteria:** all applicable IDs in the R1 register; V2-AC-DEPLOY-01 through V2-AC-DEPLOY-03. **Dependencies:** this assessment and owner R1 scope approval; M3 implementation checkpoint.
 - **Affected files/settings:** docs/release-m3.md, docs/release-m3-criteria.md, tasks.md, docs/acceptance-v2.md, Git candidate manifest.
 - **Expected output/completion:** reviewed scope, baseline SHA/schema/lockfile and intended diff excluding unrelated presentation artifacts; later freeze final hardened SHA. Preserve future V2 scope. No main push.
 - **Required tests:** document/history/DAG audit, criterion inventory, source-diff review; no implied feature pass.
 
-### R1-02 ? Resolve mandatory retention and locale gaps
+### R1-02 - Resolve mandatory retention and locale gaps
 
 - **Implementation:** complete. **Verification:** partial. Weekly scheduler and locale fixes have local regression evidence; hosted cadence/browser matrix gates remain. See docs/acceptance-v2.md.
 - **Criteria:** V2-AC-TRIP-04/05/07, V2-AC-PRIVACY-01/03, V2-AC-UI-04. **Dependencies:** R1-01 and separate authorization for minimum hardening; existing implemented cleanup/date contracts.
@@ -31,15 +31,15 @@
 - **Expected output/completion:** minimum V2-30 weekly all-owner cleanup, fail-closed catch-up and locale-safe calendar display. Do not implement unrelated M4/M5 features. Full V2-30 verification remains governed by its original task.
 - **Required tests:** never-returning owner, destination-local boundaries, seven-day normal-service cadence, missed run/pause, idempotency, stale payload and redundant date erasure; two browser locales/timezones without calendar-day shift; complete regression.
 
-### R1-03 ? Prepare isolated hosted configuration and network policy
+### R1-03 - Prepare isolated hosted configuration and network policy
 
 - **Implementation:** in progress. **Verification:** partial. Dynamic exact-origin CSP/config validation and preview instructions are ready; hosted settings untouched. See docs/acceptance-v2.md.
-- **Criteria:** V2-AC-AUTH-01?06, V2-AC-SERVICE-01/02, V2-AC-SECURITY-01/02, V2-AC-PRIVACY-01/02, V2-AC-DEPLOY-01. **Dependencies:** R1-01; explicit hosted setup authorization before remote changes.
+- **Criteria:** V2-AC-AUTH-01 through V2-AC-AUTH-06, V2-AC-SERVICE-01/02, V2-AC-SECURITY-01/02, V2-AC-PRIVACY-01/02, V2-AC-DEPLOY-01. **Dependencies:** R1-01; explicit hosted setup authorization before remote changes.
 - **Affected files/settings:** future reviewed vercel.json, .env.example/README, Supabase Auth/functions/secrets, Vercel environment scopes, provider notices. Reuses applicable V2-25/27 work.
 - **Expected output/completion:** isolated free staging/production settings, exact-origin working CSP and deletion handler, modern browser publishable key only, admin secrets server-only, no accidental production build during import/linking. Record settings without credentials.
 - **Required tests:** actual built/hosted network/CORS/deep-link checks; non-team registration/login/logout/deletion; invalid/foreign origins, bearer/password verification, secret/output scan, staging isolation, provider quota/terms review.
 
-### R1-04 ? Rehearse migration and safe recovery
+### R1-04 - Rehearse migration and safe recovery
 
 - **Implementation:** in progress. **Verification:** partial. Local clean/populated migrations and synthetic blocked-restore reconciliation pass; hosted rollback/recovery rehearsal remains open. See docs/acceptance-v2.md.
 - **Criteria:** V2-AC-DEPLOY-03, V2-AC-PRIVACY-03, V2-AC-TRIP-04/07, V2-AC-SECURITY-02. **Dependencies:** R1-02, R1-03.
@@ -47,7 +47,7 @@
 - **Expected output/completion:** clean/populated upgrade, verified compatible frontend fallback or forward fix, backend access blocked when recovery is unsafe. No destructive SQL rollback or backup/export feature. Do not assume legacy V1 is a compliant fallback.
 - **Required tests:** old/new compatibility as supported, migration failure, synthetic restored deleted identities/records and overdue dates, unknown deletion history fails closed, stale drafts cannot resurrect redacted dates.
 
-### R1-05 ? Verify release candidate across all shipped flows
+### R1-05 - Verify release candidate across all shipped flows
 
 - **Implementation:** in progress. **Verification:** partial. Local regression/security evidence recorded; WebKit, real browser/manual and hosted checks remain open. See docs/acceptance-v2.md.
 - **Criteria:** all 78 applicable R1 IDs and non-deferred clauses in the register. **Dependencies:** R1-02, R1-03, R1-04; prerequisite verification including deferred V2-11 checks must pass.
@@ -55,15 +55,15 @@
 - **Expected output/completion:** per-ID Pass/Fail/Not tested evidence, no prelaunch failures or unexecuted required checks; full security/a11y/browser/failure regression, not only aggregate test counts. Freeze tested SHA/schema/config inventory.
 - **Required tests:** npm ci/test/check/build, both browser configurations, local and hosted synthetic A/B/anonymous/raw API checks for all five tables, account switching/revocation/deletion, capacities/races/conflicts/import/copy/template, weekly lifecycle, forecast/search failures/manual fallback, complete required browser/version/mobile matrix, keyboard/screen reader/zoom/reflow/touch/contrast/motion and licenses/advisories. Never expose credentials in reports.
 
-### R1-06 ? Review release gate and obtain production authorization
+### R1-06 - Review release gate and obtain production authorization
 
 - **Implementation:** not started. **Verification:** not tested.
-- **Criteria:** V2-AC-DEPLOY-01?03, V2-AC-SECURITY-01/02 plus all prelaunch register clauses. **Dependencies:** R1-05.
+- **Criteria:** V2-AC-DEPLOY-01 through V2-AC-DEPLOY-03, V2-AC-SECURITY-01/02 plus all prelaunch register clauses. **Dependencies:** R1-05.
 - **Affected files/settings:** GitHub checks/manual gate, Vercel build gate, release evidence/runbook. Scoped V2-25/27 contribution.
 - **Expected output/completion:** reviewed fixed candidate and recovery path, protected or owner-controlled main release gate, separate explicit approval for production migration/function/configuration/main push. Vercel unit/lint/build alone is insufficient.
 - **Required tests:** fresh checkout reproduction, actual gate failure behavior in isolated preview, sanitized artifact/secret review, signed-off evidence; production-only checks remain not tested.
 
-### R1-07 ? Execute authorized release and verify production
+### R1-07 - Execute authorized release and verify production
 
 - **Implementation:** not started. **Verification:** not tested.
 - **Criteria:** V2-AC-DEPLOY-01/02 and all production-applicable security/functionality clauses. **Dependencies:** R1-06 and explicit production authorization. Scoped V2-28 contribution.
@@ -71,7 +71,7 @@
 - **Expected output/completion:** exact approved commit deployed with matching schema/config; healthy HTTPS URL, no preview production-data crossover, successful synthetic smoke evidence. A deployment is not successful merely because build passed.
 - **Required tests:** HTTPS/deep links/CSP/assets; synthetic Auth/A/B isolation, saved reload, copies/templates/import, weather/manual fallback, deletion and lifecycle job/catch-up; record SHA/schema/deployment/URL and safe response if failure. No customer-data testing.
 
-### R1-08 ? Verify automatic deployment and build-failure retention
+### R1-08 - Verify automatic deployment and build-failure retention
 
 - **Implementation:** not started. **Verification:** not tested.
 - **Criteria:** V2-AC-DEPLOY-02/03. **Dependencies:** R1-07 and separate authorization for controlled main-update/failed-build/recovery tests. Scoped V2-29 contribution.
@@ -289,22 +289,25 @@
 
 ## M4 — Weekly lifecycle and integrated failure validation
 
+Owner authorized M4 implementation against implemented dependencies while deferred verification remains open on 7 December 2026. This exception permits implementation and partial verification only; full acceptance, M5 progression and production remain gated. R1 checkpoint 80128ff was pushed to origin/feature/packingmate-v2 before this work; main was not changed.
+
+
 ### V2-30 — Complete weekly season cleanup and lifecycle integration
 
-- **Implementation:** in progress. **Verification:** partial - minimum R1 scheduling and local lifecycle/recovery tests implemented under the explicit owner release-hardening authorization; hosted cadence, complete prerequisite/browser and remaining full-task checks remain open. See docs/acceptance-v2.md.
+- **Implementation:** complete. **Verification:** partial - scheduler, cleanup/catch-up, completed-list copy/regeneration and stale-date protection artifacts are implemented; local automated evidence is in docs/acceptance-v2.md. Hosted cadence, WebKit/real browser and manual gates remain open; prerequisite verification is not waived.
 - **Associated acceptance criteria:** V2-AC-TRIP-01, V2-AC-TRIP-02, V2-AC-TRIP-03, V2-AC-TRIP-04, V2-AC-TRIP-05, V2-AC-TRIP-06, V2-AC-TRIP-07, V2-AC-PRIVACY-01, V2-AC-PRIVACY-02, V2-AC-PRIVACY-03, V2-AC-SECURITY-01, V2-AC-SECURITY-02, V2-AC-RELIABILITY-01, V2-AC-LIST-01, V2-AC-LIST-02, V2-AC-LIST-03, V2-AC-LIST-04, V2-AC-LIST-05, V2-AC-LIST-06, V2-AC-LIST-07, V2-AC-LIST-08, V2-AC-DUP-01, V2-AC-DUP-02, V2-AC-DUP-03.
 - **Dependencies:** V2-13, V2-14, V2-15, V2-16, V2-08, V2-11.
-- **Affected files/settings:** `supabase/migrations/`, `supabase/config.toml`, `src/data/supabase/`, `src/pages/ListDetail.jsx`, `test/integration/cleanup.*`, `e2e/lifecycle.spec.*`, `docs/services.md`.
+- **Affected files/settings:** `supabase/migrations/`, `supabase/config.toml`, `src/data/repository.js`, `src/data/list-editor.js`, `src/pages/ListDetail.jsx`, `test/integration/cleanup-contract.test.js`, `e2e/lifecycle.spec.js`, `docs/services.md`.
 - **Expected output:** Weekly managed cleanup, safe catch-up and completed-list reuse UI.
 - **Completion criteria:** Schedule existing narrow cleanup transaction; compute starting season and remove all expired dates/snapshot coverage while preserving actual list/progress/duration. Seven-day normal-service bound and outage exception. Catch-up precedes affected reads; stale writes cannot resurrect dates. Completed regeneration needs new valid dates/confirmation. No backup feature.
 - **Required tests:** All season/month/hemisphere/equator/DST/local-end boundaries, never-logged-in owner, weekly eligibility/idempotency, missed run/pause catch-up and fail-closed read, raw read bypass denied, old-client dates rejected versus explicit new future dates allowed, account isolation, copied/generated provenance and synthetic restored-data safety.
 
 ### V2-21 — Verify integrated failures, quotas and privacy boundaries
 
-- **Implementation:** not started. **Verification:** not tested.
+- **Implementation:** complete. **Verification:** partial - integrated failure/recovery tests, fixtures and reporting are implemented; local evidence is in docs/acceptance-v2.md and docs/acceptance-m4.md. Full prerequisite/WebKit/hosted/manual verification remains open.
 - **Associated acceptance criteria:** V2-AC-RELIABILITY-01, V2-AC-SECURITY-01, V2-AC-SECURITY-02, V2-AC-PRIVACY-01, V2-AC-PRIVACY-02, V2-AC-PRIVACY-03, V2-AC-CITY-01, V2-AC-WEATHER-01, V2-AC-WEATHER-02, V2-AC-WEATHER-03, V2-AC-WEATHER-04, V2-AC-LIST-01, V2-AC-LIST-02, V2-AC-LIST-03, V2-AC-LIST-04, V2-AC-LIST-05, V2-AC-LIST-06, V2-AC-LIST-07, V2-AC-LIST-08, V2-AC-IMPORT-01, V2-AC-IMPORT-02, V2-AC-IMPORT-03, V2-AC-AUTH-01, V2-AC-AUTH-02, V2-AC-AUTH-03, V2-AC-AUTH-04, V2-AC-AUTH-05, V2-AC-AUTH-06.
 - **Dependencies:** V2-14, V2-15, V2-16, V2-30.
-- **Affected files/settings:** `test/integration/failures.*`, `e2e/failures.spec.*`, `docs/acceptance-v2.md`.
+- **Affected files/settings:** `test/integration/cleanup-contract.test.js`, existing provider/session/repository/security tests, `e2e/failures.spec.js`, `e2e/cloud-fixtures.js`, `playwright*.config.js`, `docs/acceptance-v2.md`, `docs/acceptance-m4.md`.
 - **Expected output:** Failure-injection evidence across services/account/data.
 - **Completion criteria:** Core guest/manual generation usable on provider failure; unresolved city still blocks new cloud list. Unsaved and recovery states protect drafts, no wrong-account replay, false success, unbounded retry, premium fallback or background item replacement.
 - **Required tests:** Offline/429/5xx/null/stale responses, timeout+lost save ack, storage/quota denial, expiry during mutation, rapid city/date changes, logout during pending requests and failing cleanup. No live quota/load tests against providers.
@@ -400,7 +403,7 @@ The original T01–T28 document follows verbatim. Its old localStorage/no-backen
 ---
 
 
-R1 evidence contributes to V2-21/23-29 but does not complete their full-V2 scope or advance the original dependency graph. Their unstarted status refers to full-task execution; R1 partial contributions are tracked separately above and in docs/release-m3-evidence.md. V2-11 and all M3 tasks remain partially verified while WebKit/manual/hosted gates remain open.
+R1 evidence contributes to V2-23-29 without completing their full-V2 scope; M4 now explicitly owns V2-21/30 validation under the new owner direction. The remaining unstarted full tasks retain their original dependencies; scoped R1 evidence stays separately tracked in docs/release-m3-evidence.md. V2-11 and all M3 tasks remain partially verified while WebKit/manual/hosted gates remain open.
 
 # PackMate Implementation Tasks
 

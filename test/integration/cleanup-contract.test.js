@@ -196,3 +196,28 @@ test('weekly cleanup: registered seven-day job reaches absent owners and cannot 
   assert.equal(after.startDate,null);assert.deepEqual(after.items,list.items);
   await remove(after);
 });
+
+test('M4 lifecycle: current-revision old dates cannot resurrect a season-only trip; explicit valid regeneration is atomic',async()=>{
+  let list=await create();
+  list=await rpc(api,owner,'add_item',{id:list.id,revision:list.revision,item:{name:'Keep until regeneration',category:'Accessories',quantity:7}});
+  list=await rpc(api,owner,'set_packed',{id:list.id,revision:list.revision,itemId:list.items[0].id,isPacked:true});
+  await sql(`update public.packing_lists set start_date='2020-06-01',end_date='2020-06-03',generated_context=generated_context || '{"startDate":"2020-06-01","endDate":"2020-06-03"}'::jsonb where id=${quoteSql(list.id)};`);
+  const clean=await rpc(api,owner,'get_list',{id:list.id});
+  assert.equal(clean.lifecycle,'season-only');assert.deepEqual(clean.items,list.items);
+  for(const action of ['save_details','regenerate']){
+    for(const dates of [{startDate:'2020-06-01',endDate:'2020-06-03'},{startDate:null,endDate:null}]){
+      // An ordinary season-only details save is allowed without dates; only
+      // regeneration requires them. Reintroducing past dates is never allowed.
+      if(action==='save_details'&&dates.startDate===null)continue;
+      await assert.rejects(rpc(api,owner,action,{id:clean.id,revision:clean.revision,title:clean.title,details:{...details,...dates},...(action==='regenerate'?{confirmed:true}:{})}));
+      assert.deepEqual(await rpc(api,owner,'get_list',{id:list.id}),clean);
+    }
+  }
+  const fresh=await rpc(api,owner,'regenerate',{id:list.id,revision:clean.revision,details,confirmed:true});
+  assert.equal(fresh.lifecycle,'dated');assert.equal(fresh.startDate,details.startDate);
+  assert.equal(fresh.generatedFor.dateProvenance,'available');assert.equal(fresh.generatedFor.startDate,details.startDate);
+  assert.equal(fresh.items.some(item=>item.name==='Keep until regeneration'),false);
+  assert.equal(fresh.items.every(item=>!item.isPacked),true);
+  assert.equal(fresh.revision,clean.revision+1);
+  await remove(fresh);
+});

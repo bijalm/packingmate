@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
-  testDir: './e2e', testMatch: ['auth.spec.js', 'isolation.spec.js', 'lists.spec.js'], workers: 1, retries: 0, preserveOutput: 'never',
+  testDir: './e2e', testMatch: ['auth.spec.js', 'isolation.spec.js', 'lists.spec.js', 'lifecycle.spec.js', 'failures.spec.js'], workers: 1, retries: 0, preserveOutput: 'never',
   outputDir: 'test-results/auth-artifacts',
   reporter: [['list'], ['json', { outputFile: 'test-results/auth-browser-results.json' }]],
   // Synthetic passwords/tokens must not be retained in HTTP traces.

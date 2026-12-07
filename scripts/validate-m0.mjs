@@ -71,7 +71,10 @@ for (const task of map.tasks) {
       const releaseHardeningException = !evidenced && task.id === 'V2-30'
         && active.includes('Owner authorized minimum R1 retention hardening before full M3 verification')
         && dependencyBody.includes('**Implementation:** complete. **Verification:** partial');
-      assert.ok(dependencyBody.includes('**Implementation:** complete. **Verification:** pass') || implementationOnlyException || releaseHardeningException, task.id + ': dependency is not verified: ' + dependency);
+      const m4ImplementationException = !evidenced && task.milestone === 4
+        && active.includes('Owner authorized M4 implementation against implemented dependencies while deferred verification remains open')
+        && dependencyBody.includes('**Implementation:** complete. **Verification:** partial');
+      assert.ok(dependencyBody.includes('**Implementation:** complete. **Verification:** pass') || implementationOnlyException || releaseHardeningException || m4ImplementationException, task.id + ': dependency is not verified: ' + dependency);
     }
   }
 }

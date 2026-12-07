@@ -1,6 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 export default defineConfig({
-  testDir: './e2e', testIgnore: ['auth.spec.js', 'isolation.spec.js', 'lists.spec.js'], fullyParallel: false, workers: 1, retries: 0,
+  testDir: './e2e', testIgnore: ['auth.spec.js', 'isolation.spec.js', 'lists.spec.js', 'lifecycle.spec.js', 'failures.spec.js'], fullyParallel: false, workers: 1, retries: 0,
   outputDir: 'test-results/general-artifacts',
   reporter: [['list'], ['json', { outputFile: 'test-results/browser-results.json' }]],
   use: { baseURL: 'http://127.0.0.1:4173', trace: 'retain-on-failure' },
