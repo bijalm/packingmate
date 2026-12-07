@@ -2,6 +2,8 @@
 
 Updated 7 December 2026. **Repository hardening prepared; not fully release-verified.** No hosted configuration, preview deployment, main push or production deployment was performed. Only synthetic local services were used. The [criterion register](release-m3-criteria.md) accounts for all 79 unchanged definitions.
 
+This is the historical R1 checkpoint. The later WebKit installation/focus correction and current passing engine results are recorded in [M4 follow-up](acceptance-m4.md); installation-blocked outcomes below are retained as history.
+
 ## Changes and scope
 
 Migration 010 adds administrator-only all-owner cleanup and a weekly Sunday 03:00 UTC pg_cron job, reusing existing owner locks/redaction. No HTTP cron endpoint, service key or new user table; browser/service-role helper execution is revoked. Read-time catch-up still fails closed. Dashboard dates now follow browser locale without changing stored strings or calendar days across timezones.

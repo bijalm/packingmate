@@ -1,8 +1,8 @@
 # M4 lifecycle and integrated failure evidence
 
-7 December 2026. R1 checkpoint **80128ff** was pushed to `origin/feature/packingmate-v2` before M4 began. No main/production action occurred. M4 reuses the R1 scheduler and existing lifecycle/UI/service contracts; no additional runtime functionality or dependency was necessary. The application build remains identical to the R1 artifact.
+7 December 2026. R1 checkpoint **80128ff** was pushed to `origin/feature/packingmate-v2` before M4 began. No main/production action occurred. Initial M4 reused the R1 scheduler and existing lifecycle/UI/service contracts, with no additional runtime functionality/dependency. The initial build matched R1; the later WebKit focus correction below supersedes that artifact.
 
-**Implementation complete; verification partial** pending prerequisite/WebKit/real browser/manual and hosted checks. This is not production readiness and does not authorize M5. The owner explicitly authorized M4 implementation against implemented prerequisites; the document audit exception never permits a full pass with unverified dependencies.
+**Implementation complete; verification partial** pending prerequisite/real browser/manual and hosted checks. This is not production readiness and does not authorize M5. The owner explicitly authorized M4 implementation against implemented prerequisites; the document audit exception never permits a full pass with unverified dependencies.
 
 ## Task and acceptance evidence
 
@@ -32,3 +32,22 @@ The lifecycle flow verifies actual source data and unrelated/copy data after eac
 WebKit host/runner remediation, specified actual browser/version/mobile matrix, manual accessibility/password-manager/touch results, hosted free-plan/region/retention/Auth/deletion/CORS/CSP/weekly run/pause evidence, hosted migration/recovery and future production verification remain open. No requirement, numerical rule, security boundary or future V2 scope changed. Use [preview instructions](vercel-preview.md) to finish isolated hosted checks. Stop at the M4 boundary before M5.
 
 Final document/history/DAG audit passed (79 criteria, 30 V2 tasks); git diff checks passed. No runtime files changed relative to R1 commit 80128ff.
+
+## WebKit recovery follow-up - 7 December 2026
+
+The owner installed the correct WebKit engine in a working separate cache and reported 7/8 Auth cases passing. The remaining recovery failure was reproduced intermittently: non-sensitive field/focus events showed main-content focus arriving between email focus and text insertion, leaving the native required email field empty. No invalid credential or backend authorization failure caused that attempt.
+
+Confirmed defect: route focus ran in a passive React effect, allowing it to steal focus after typing began. It now runs in useLayoutEffect before paint. The test explicitly waits for the route-focus contract, clicks the checkbox that expiry immediately removes (rather than asserting its post-click state after detachment), and handles only the expected account-change confirmation. Saved flags, no false success, same-account recovery and cross-account isolation assertions remain unchanged. No sleeps, automatic retries, longer success assertion, dependency or authentication-policy changes. Temporary event instrumentation was removed; error diagnostics contain only status/field names, never input values/tokens. Local pw-browsers/ downloads are ignored rather than committed.
+
+Executed after correction:
+
+- Five independent WebKit recovery repetitions: **5/5 passed**.
+- Complete WebKit Auth/M3/M4 suite: **8/8 passed**.
+- Complete Chromium/Firefox Auth/M3/M4 suite: **16/16 passed**.
+- Full Node/domain + React suite: **234 + 30 passed**; lint and build passed.
+- New main artifact: index-BaQAyJ0i.js, 370.84 kB / gzip 120.37 kB. Scheduler/database/security code unchanged; previous 44/44 integration evidence remains applicable.
+- Complete general guest/provider/CSP suites: **39/39 passed** (13 each Chromium, Firefox and WebKit). Together with 24/24 Auth/M3/M4 cases, **63/63 browser checks passed** on the corrected application; five extra WebKit repetitions also pass.
+
+These results supersede the installation-blocked local WebKit status at the initial R1/M4 checkpoints, without rewriting that history or claiming real Safari/mobile/manual/hosted acceptance. Production/main remain untouched.
+
+Final follow-up lint, build, documentation/history/DAG audit and diff checks pass. No source changes to Auth, SQL, security policies or recommendation calculations were needed. Previous backend integration evidence is retained rather than presenting an unexecuted new run.

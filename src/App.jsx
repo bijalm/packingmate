@@ -25,7 +25,9 @@ function Shell({ store, tripDraft, setTripDraft, customDraft, setCustomDraft, co
     const warn = event => { if (controller.hasUnsavedWork()) { event.preventDefault(); event.returnValue = ''; } };
     window.addEventListener('beforeunload', warn); return () => window.removeEventListener('beforeunload', warn);
   }, [controller]);
-  useEffect(() => {
+  // Complete route focus before paint. A passive effect can run after a user
+  // starts typing and steal focus from the newly opened form (notably WebKit).
+  useLayoutEffect(() => {
     if (previousPath.current !== pathname) main.current?.focus();
     previousPath.current = pathname;
   }, [pathname]);

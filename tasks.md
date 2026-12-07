@@ -49,7 +49,7 @@
 
 ### R1-05 - Verify release candidate across all shipped flows
 
-- **Implementation:** in progress. **Verification:** partial. Local regression/security evidence recorded; WebKit, real browser/manual and hosted checks remain open. See docs/acceptance-v2.md.
+- **Implementation:** in progress. **Verification:** partial. Local regression/security and all three automated engines pass; actual branded/mobile/manual and hosted checks remain open. See docs/acceptance-v2.md.
 - **Criteria:** all 78 applicable R1 IDs and non-deferred clauses in the register. **Dependencies:** R1-02, R1-03, R1-04; prerequisite verification including deferred V2-11 checks must pass.
 - **Affected files/settings:** tests/e2e/integration as needed, docs/acceptance-v2.md, license/privacy inventories, exact candidate SHA. Scoped V2-21/23/24/27 contribution.
 - **Expected output/completion:** per-ID Pass/Fail/Not tested evidence, no prelaunch failures or unexecuted required checks; full security/a11y/browser/failure regression, not only aggregate test counts. Freeze tested SHA/schema/config inventory.
@@ -227,7 +227,7 @@
 
 ### V2-11 — Implement account transition isolation and deletion
 
-- **Implementation:** complete. **Verification:** partial - deletion endpoint/UI and isolation tests are implemented; final regression verification is blocked by Playwright executables disappearing even after clean installation. See docs/acceptance-v2.md. The owner subsequently directed M3 implementation to continue under the sequencing exception above; verification remains blocked.
+- **Implementation:** complete. **Verification:** partial - deletion endpoint/UI and isolation tests are implemented; the later WebKit route-focus correction and complete local Auth/M3/M4 suites pass; actual branded/mobile/manual/hosted verification remains open. See docs/acceptance-v2.md. The owner subsequently directed M3 implementation to continue under the sequencing exception above; full verification remains partial.
 - **Associated acceptance criteria:** V2-AC-AUTH-04, V2-AC-AUTH-05, V2-AC-AUTH-06, V2-AC-PRIVACY-01, V2-AC-PRIVACY-02, V2-AC-PRIVACY-03, V2-AC-SECURITY-01, V2-AC-SECURITY-02, V2-AC-GUEST-01, V2-AC-GUEST-02, V2-AC-GUEST-03.
 - **Dependencies:** V2-10, V2-08.
 - **Affected files/settings:** `src/auth/`, `src/pages/Account.jsx`, `supabase/functions/delete-account/`, `docs/privacy.md`, `test/auth/`, `test/integration/account-delete.*`, `e2e/isolation.spec.*`.
@@ -259,7 +259,7 @@
 
 ### V2-14 — Import legacy V1 snapshots with consent and idempotency
 
-- **Implementation:** complete. **Verification:** partial - frozen snapshots, draft exclusion, account-bound digest, original-byte preservation and consent/receipt component tests pass; deferred browser verification remains open. See docs/acceptance-v2.md.
+- **Implementation:** complete. **Verification:** partial - frozen snapshots, draft exclusion, account-bound digest, original-byte preservation and consent/receipt component tests pass; actual branded/mobile/manual/hosted verification remains open. See docs/acceptance-v2.md.
 - **Associated acceptance criteria:** V2-AC-IMPORT-01, V2-AC-IMPORT-02, V2-AC-IMPORT-03, V2-AC-GUEST-01, V2-AC-GUEST-02, V2-AC-GUEST-03, V2-AC-AUTH-06, V2-AC-LIST-01, V2-AC-LIST-02, V2-AC-LIST-03, V2-AC-LIST-04, V2-AC-LIST-05, V2-AC-LIST-06, V2-AC-LIST-07, V2-AC-LIST-08.
 - **Dependencies:** V2-13, V2-08, V2-04.
 - **Affected files/settings:** `src/data/legacy.js`, `src/components/ImportLocalList.jsx`, `test/legacy-import.test.js`, `test/components/ImportLocalList.spec.jsx`, frozen `test/fixtures/v1/`, `e2e/lists.spec.js`.
@@ -294,7 +294,7 @@ Owner authorized M4 implementation against implemented dependencies while deferr
 
 ### V2-30 — Complete weekly season cleanup and lifecycle integration
 
-- **Implementation:** complete. **Verification:** partial - scheduler, cleanup/catch-up, completed-list copy/regeneration and stale-date protection artifacts are implemented; local automated evidence is in docs/acceptance-v2.md. Hosted cadence, WebKit/real browser and manual gates remain open; prerequisite verification is not waived.
+- **Implementation:** complete. **Verification:** partial - scheduler, cleanup/catch-up, completed-list copy/regeneration and stale-date protection artifacts are implemented; local automated evidence is in docs/acceptance-v2.md. Hosted cadence, real branded/mobile browser and manual gates remain open; prerequisite verification is not waived.
 - **Associated acceptance criteria:** V2-AC-TRIP-01, V2-AC-TRIP-02, V2-AC-TRIP-03, V2-AC-TRIP-04, V2-AC-TRIP-05, V2-AC-TRIP-06, V2-AC-TRIP-07, V2-AC-PRIVACY-01, V2-AC-PRIVACY-02, V2-AC-PRIVACY-03, V2-AC-SECURITY-01, V2-AC-SECURITY-02, V2-AC-RELIABILITY-01, V2-AC-LIST-01, V2-AC-LIST-02, V2-AC-LIST-03, V2-AC-LIST-04, V2-AC-LIST-05, V2-AC-LIST-06, V2-AC-LIST-07, V2-AC-LIST-08, V2-AC-DUP-01, V2-AC-DUP-02, V2-AC-DUP-03.
 - **Dependencies:** V2-13, V2-14, V2-15, V2-16, V2-08, V2-11.
 - **Affected files/settings:** `supabase/migrations/`, `supabase/config.toml`, `src/data/repository.js`, `src/data/list-editor.js`, `src/pages/ListDetail.jsx`, `test/integration/cleanup-contract.test.js`, `e2e/lifecycle.spec.js`, `docs/services.md`.
@@ -304,7 +304,7 @@ Owner authorized M4 implementation against implemented dependencies while deferr
 
 ### V2-21 — Verify integrated failures, quotas and privacy boundaries
 
-- **Implementation:** complete. **Verification:** partial - integrated failure/recovery tests, fixtures and reporting are implemented; local evidence is in docs/acceptance-v2.md and docs/acceptance-m4.md. Full prerequisite/WebKit/hosted/manual verification remains open.
+- **Implementation:** complete. **Verification:** partial - integrated failure/recovery tests, fixtures and reporting are implemented; local evidence is in docs/acceptance-v2.md and docs/acceptance-m4.md. Full prerequisite/real browser/hosted/manual verification remains open.
 - **Associated acceptance criteria:** V2-AC-RELIABILITY-01, V2-AC-SECURITY-01, V2-AC-SECURITY-02, V2-AC-PRIVACY-01, V2-AC-PRIVACY-02, V2-AC-PRIVACY-03, V2-AC-CITY-01, V2-AC-WEATHER-01, V2-AC-WEATHER-02, V2-AC-WEATHER-03, V2-AC-WEATHER-04, V2-AC-LIST-01, V2-AC-LIST-02, V2-AC-LIST-03, V2-AC-LIST-04, V2-AC-LIST-05, V2-AC-LIST-06, V2-AC-LIST-07, V2-AC-LIST-08, V2-AC-IMPORT-01, V2-AC-IMPORT-02, V2-AC-IMPORT-03, V2-AC-AUTH-01, V2-AC-AUTH-02, V2-AC-AUTH-03, V2-AC-AUTH-04, V2-AC-AUTH-05, V2-AC-AUTH-06.
 - **Dependencies:** V2-14, V2-15, V2-16, V2-30.
 - **Affected files/settings:** `test/integration/cleanup-contract.test.js`, existing provider/session/repository/security tests, `e2e/failures.spec.js`, `e2e/cloud-fixtures.js`, `playwright*.config.js`, `docs/acceptance-v2.md`, `docs/acceptance-m4.md`.
@@ -403,7 +403,13 @@ The original T01–T28 document follows verbatim. Its old localStorage/no-backen
 ---
 
 
-R1 evidence contributes to V2-23-29 without completing their full-V2 scope; M4 now explicitly owns V2-21/30 validation under the new owner direction. The remaining unstarted full tasks retain their original dependencies; scoped R1 evidence stays separately tracked in docs/release-m3-evidence.md. V2-11 and all M3 tasks remain partially verified while WebKit/manual/hosted gates remain open.
+R1 evidence contributes to V2-23-29 without completing their full-V2 scope; M4 now explicitly owns V2-21/30 validation under the new owner direction. The remaining unstarted full tasks retain their original dependencies; scoped R1 evidence stays separately tracked in docs/release-m3-evidence.md. V2-11 and all M3 tasks remain partially verified while actual branded/mobile/manual/hosted gates remain open.
+
+
+Latest WebKit focus correction and per-engine test results are recorded in docs/acceptance-m4.md. The original installation failures are historical; local automated engine passes do not complete the required actual browser/manual/hosted matrix.
+
+
+WebKit follow-up: all 63 automated browser checks (39 general + 24 Auth/M3/M4) pass after the route-focus correction; the previously failing recovery case also passes five independent WebKit repetitions. V2-11/M3/M4 remain partially verified solely for their outstanding actual browser/manual/hosted/prerequisite gates, not an unresolved local WebKit executable/test failure. See docs/acceptance-m4.md.
 
 # PackMate Implementation Tasks
 

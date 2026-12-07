@@ -3,6 +3,7 @@ node_modules/
 coverage/
 test-results/
 playwright-report/
+pw-browsers/
 dist/
 .env*
 !.env.example
