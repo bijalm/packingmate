@@ -1,62 +1,59 @@
-# PackMate
+# PackMate V2
 
-A lightweight travel packing checklist built with HTML, CSS and browser JavaScript. No framework, runtime dependencies, backend, database or API credentials. The approved requirements are in [SPEC.md](SPEC.md).
+V2 is being implemented in dependency-ordered milestones from [tasks.md](tasks.md). The React/Vite application now includes private saved lists, duplication, reusable templates and opt-in legacy import. Guests use memory only: refresh clears their list. M3 implementation is complete with verification partial: core/local integration and Chromium checks pass; full browser and manual release checks remain open.
 
-## Run locally
+## Local prerequisites
 
-Install Node.js 22 or newer. No `npm install` is needed.
-
-```powershell
-npm start
-```
-
-Open **http://localhost:3000**. Keep the same address and port when returning to your saved list. Stop the server with Ctrl+C. To use another port in PowerShell:
+Use Node **22.23.5** (pinned in .nvmrc/.node-version) and npm. With a Node version manager, select that version before installing. Docker/Supabase are not required for M1.
 
 ```powershell
-$env:PORT = '3001'
-npm start
+npm ci
+npm run dev
 ```
 
-The server serves only `public/` and is a local development tool. Do not open `index.html` directly through a `file://` URL; use the HTTP server for browser modules and consistent storage behavior.
+Open http://127.0.0.1:5173. Stop with Ctrl+C. The strict port avoids accidentally opening another local server. Never use file://.
 
-## Run checks
+## Validation
 
 ```powershell
 npm test
 npm run check
+npm run build
+npx playwright install chromium firefox webkit
+npm run test:e2e
 ```
 
-Tests use Node's built-in test runner. They cover all trip/weather combinations at 1, 3 and 30 days, exact recommendations, categories, default and daily quantities, input validation, duplicate custom items, progress rounding, regeneration, independent saved state, corrupt data and storage failures. The syntax check covers browser JavaScript modules.
+npm test runs all original V1 Node regressions plus new M1 domain tests and React component tests. Browser tests run the built V2 bundle through a local preview server; no deployment occurs. Browser packages are installed once by Playwright. Browser results/traces are ignored under test-results/.
 
-Controller tests also exercise the real application event handlers through a small DOM test double: field errors, item mutations, restored state, confirmation/cancellation (including Escape after a previous replacement), and storage warnings. These tests do not emulate browser layout, native focus traversal or native dialog behavior. Static-server integration tests check HTTP assets and ensure repository documents are not served. Deployment configuration checks do not publish the site.
+If browser downloads on Windows report a certificate-chain error behind a managed network, use the trusted Windows root store for that command: `$env:NODE_USE_SYSTEM_CA='1'` before `npx playwright install chromium firefox webkit`. Keep TLS verification enabled. The pinned axe adapter avoids a documented Firefox accessibility-engine crash; see [dependency review](docs/third-party-notices.md).
 
-Browser acceptance checks:
+Browser validation currently has a local environment blocker: Playwright executables disappeared during runs; reinstall in the original cache failed with `EPERM`, and Firefox disappeared again after installation in a clean temporary cache. No security settings were changed. Investigate the missing files/file-access environment before treating browser regressions as verified. A clean cache can be selected with `$env:PLAYWRIGHT_BROWSERS_PATH = Join-Path $env:TEMP 'packingmate-browser-validation'`, followed by installing the three pinned engines in that shell, but this alone did not prevent recurrence here. See the milestone evidence for the exact failed/rerun results.
 
-1. Generate a list; check/uncheck entries, add a custom item, remove entries, and refresh. Verify saved state and progress.
-2. Change trip inputs. Verify the list summary stays associated with the original trip. Generate again: cancel to preserve the list, then confirm to replace all edits and packed states.
-3. Remove all entries. Verify 0% progress, custom item creation and confirmation before regeneration.
-4. Try invalid inputs and a duplicate name with different capitalization/spaces. Verify associated field errors and an unchanged list.
-5. At 320px and 1280px widths, verify no horizontal scrolling and usable controls. Navigate with Tab, Shift+Tab, Space and Enter; check focus indicators, checkbox labels and the replacement dialog (including Escape to cancel).
-6. Open a separate browser profile: verify an independent empty list. In browser developer tools, corrupt `packmate.state` or block local storage; verify the documented fallback. During packing actions, verify no application network requests are made.
+```powershell
+npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+npm run audit:m0
+```
 
-## Project structure
+The M0 audit in documents-only mode checks fixture integrity/traceability/history, not unchanged source hashes after authorized implementation. Original baseline source hashes remain frozen. Full milestone evidence is in [docs/acceptance-v2.md](docs/acceptance-v2.md).
 
-- `public/index.html`, `styles.css`, `favicon.svg`: responsive interface and local artwork.
-- `public/domain.js`: validation, deterministic recommendations, state transitions and progress.
-- `public/storage.js`: versioned local storage and saved-state validation.
-- `public/app.js`: UI events and rendering; user-entered names render as text.
-- `test/`: automated business-rule and persistence tests.
-- `scripts/serve.js`: local static server.
-- `vercel.json`: static output and checks before deployment.
+## Source and storage boundaries
 
-## Persistence
+src/ is the V2 application; static/ contains only intended static assets and dist/ is generated output. public/ and scripts/serve.js preserve V1 solely for regression and legacy import reference, outside the Vite public directory. npm run start:legacy serves that historical version and its old localStorage behavior; do not use it to validate V2 guest persistence. Historical commands are archived in docs/history/README-v1.md.
 
-One list is saved under `packmate.state` in local storage for the current browser profile and origin. Progress is derived, not stored. Invalid form drafts retain the previous saved valid values. Clearing browser storage removes the list. People sharing a browser profile share its list. Different devices, browser profiles, local/preview/production origins do not synchronize. Sharing the website URL shares the application, not checklist data.
+Supabase Auth uses email address/password, no verification emails and no forgotten-password recovery. SDK sessions and temperature preference use separate browser keys; guest packing contents never do. Do not add credentials to source or chat. Real .env files are ignored; .env.example contains public placeholders and is optional for guest packing.
 
-## Vercel deployment (when authorized)
+## Local V2 services
 
-This repository is prepared for static hosting; it has **not been deployed as part of this implementation**.
+Use `npm run services:start`, `npm run services:status` and `npm run test:integration` with Docker's Linux engine running. Stop only this project's stack with `npm run services:stop`. These commands suppress generated keys and target synthetic local services only. See [service setup and isolation](docs/services.md) for configuration, free-tier boundaries and later hosted prerequisites. Core guest tests still need no Docker or credentials.
 
-When deployment is approved, import the GitHub repository into Vercel, select **Other** for the framework, set the production branch to **main**, and use the repository root as the project root. The committed `vercel.json` runs `npm test && npm run check` and serves `public/`. No environment variables or backend services are needed. Enable public access for the production deployment. The Git integration must be configured to deploy pushes to `main` automatically.
+To try the account/saved-list screens locally: start the stack, apply migrations, then run `npm run services:configure` once before `npm run dev`. This writes only the local URL and publishable key to ignored `.env.local`, prints no keys, and refuses to overwrite an existing file. Run `npm run services:functions` in a separate terminal for account deletion. No hosted project, paid service or production deployment is involved.
 
-Verify the public URL and automatic deployment acceptance criteria only after that setup is authorized. Use the stable production URL for saved lists; preview URLs have separate browser storage. No push or deployment is required to run or test locally.
+Apply committed local migrations with `npm run services:migrate`. Start `npm run services:functions` in a separate terminal before integration tests or `npm run test:e2e:auth`; this serves the local deletion function. The Auth browser suite exercises signup/login/logout, session restoration, deletion/cancel/failure and account isolation in three engines. The test server receives only local publishable identifiers in memory; it creates no environment file and does not contact hosted projects. Auth traces and retained failure artifacts are disabled. `npm run test:e2e` separately runs guest/provider browser regressions without requiring Docker. See [privacy and deletion boundaries](docs/privacy.md).
+
+## Deployment boundary
+
+The approved through-M3 R1 release is being hardened; it is not certified for production. See [release evidence](docs/release-m3-evidence.md), [criterion register](docs/release-m3-criteria.md) and [step-by-step Vercel preview instructions](docs/vercel-preview.md).
+
+`vercel.ts` derives exact-origin CSP from the deployment's validated public Supabase configuration through `scripts/vercel-config.mjs`; no new runtime dependency is added. The Vercel build runs test/check/build and serves only Vite `dist`. Configure staging identifiers in Preview separately from production. No main merge/push, hosted migration or production deployment has been performed.
+
+Migration `202612060010_weekly_cleanup.sql` registers all-owner weekly cleanup with Supabase pg_cron (Sunday 03:00 UTC); read-time fail-closed catch-up remains active. Hosted execution/configuration is a separate verification gate. Local browser engines do not establish the required branded-version/mobile or manual assistive-technology matrix. No unfinished suitcase/3D, recovery, export or public-sharing action is exposed.

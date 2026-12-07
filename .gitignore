@@ -2,3 +2,9 @@ node_modules/
 .vercel/
 coverage/
 test-results/
+playwright-report/
+dist/
+.env*
+!.env.example
+supabase/.temp/
+supabase/.branches/

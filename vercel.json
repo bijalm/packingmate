@@ -1,5 +1,0 @@
-{
-  "framework": null,
-  "buildCommand": "npm test && npm run check",
-  "outputDirectory": "public"
-}

@@ -4,6 +4,7 @@ import { spawn } from 'node:child_process';
 import { once } from 'node:events';
 import { createServer } from 'node:net';
 import { readFile } from 'node:fs/promises';
+import { createVercelConfig } from '../scripts/vercel-config.mjs';
 
 test('AC-16: local static server serves every application asset and no repository documents', async t => {
   const probe = createServer();
@@ -22,19 +23,20 @@ test('AC-16: local static server serves every application asset and no repositor
   ]);
   const origin = `http://127.0.0.1:${port}`;
   for (const [path, mime] of [['/', 'text/html'], ['/styles.css', 'text/css'], ['/app.js', 'text/javascript'], ['/domain.js', 'text/javascript'], ['/storage.js', 'text/javascript'], ['/favicon.svg', 'image/svg+xml']]) {
-    const response = await fetch(origin + path);
+    // This asset-boundary test does not exercise pooled connection lifetime.
+    const response = await fetch(origin + path, { headers: { Connection: 'close' } });
     assert.equal(response.status, 200, path);
     assert.ok(response.headers.get('content-type').startsWith(mime), path);
     assert.ok((await response.text()).length > 0, path);
   }
-  for (const path of ['/SPEC.md', '/package.json', '/test/domain.test.js', '/api/packing']) assert.equal((await fetch(origin + path)).status, 404, path);
+  for (const path of ['/SPEC.md', '/package.json', '/test/domain.test.js', '/api/packing']) assert.equal((await fetch(origin + path, { headers: { Connection: 'close' } })).status, 404, path);
 });
 
-test('static distribution references local assets and Vercel serves only public output', async () => {
-  const config = JSON.parse(await readFile(new URL('../vercel.json', import.meta.url), 'utf8'));
-  assert.equal(config.framework, null);
-  assert.equal(config.outputDirectory, 'public');
-  assert.equal(config.buildCommand, 'npm test && npm run check');
+test('V1 assets remain local and V2 uses isolated Vite distribution', async () => {
+  const config = createVercelConfig();
+  assert.equal(config.framework, 'vite');
+  assert.equal(config.outputDirectory, 'dist');
+  assert.equal(config.buildCommand, 'npm test && npm run check && npm run build');
   const html = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
   for (const [, asset] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
     if (asset.startsWith('#') || asset === './') continue;

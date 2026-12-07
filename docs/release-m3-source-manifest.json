@@ -1,0 +1,523 @@
+{
+  "scope": "R1 source/test/config snapshot before M4; no credentials or generated test outputs",
+  "baseCommit": "52f52bf66190b23a1e0d4f5e57bbd16fb26c8643",
+  "files": [
+    {
+      "path": ".env.example",
+      "sha256": "90ad83e220e2fe51c5b19dbfa35d06fb8c04121aed815d09241654380679f1c0"
+    },
+    {
+      "path": ".node-version",
+      "sha256": "b2afc67902c3f2fda89443fd46f58866d10ae3313e6b23257ecf6d4b322cfc90"
+    },
+    {
+      "path": ".nvmrc",
+      "sha256": "b2afc67902c3f2fda89443fd46f58866d10ae3313e6b23257ecf6d4b322cfc90"
+    },
+    {
+      "path": "e2e/auth.spec.js",
+      "sha256": "2c803139549fe8c87caef556abba78e503c2a19d3e7b2b820af246ca0eb9774f"
+    },
+    {
+      "path": "e2e/city-search.spec.js",
+      "sha256": "4d7e7542906b25afabb0e3ea66e6eaf05cac6618b87087fbcaf06c36f957b142"
+    },
+    {
+      "path": "e2e/fixtures/providers.html",
+      "sha256": "707eee5baa124695f299a298075a5e5fb85b9ffcccfc70447b5ef9275a4e44d7"
+    },
+    {
+      "path": "e2e/fixtures/providers.jsx",
+      "sha256": "b8795cc0f4d17c42a83a5690c1747049828e717dd7fabc391efdc27abdb158b8"
+    },
+    {
+      "path": "e2e/guest.spec.js",
+      "sha256": "3a8abc6200d98bc40e1d7ec3b435dd9e9479f12b9954984fffdcc89404e1cc60"
+    },
+    {
+      "path": "e2e/isolation.spec.js",
+      "sha256": "cdf988aee4d51003b944f9999da6478de9881987704877473141e34bff710c0a"
+    },
+    {
+      "path": "e2e/lists.spec.js",
+      "sha256": "a284f08dc66217a367a9152c205e530303a8a9b6a0c7417c2fdb5914e598756a"
+    },
+    {
+      "path": "e2e/release.spec.js",
+      "sha256": "9aaf20aa2081f7a7d391acdafb7c1d35650d554568fb71e161254de920a78b2c"
+    },
+    {
+      "path": "e2e/smoke.spec.js",
+      "sha256": "0372b584580177200c52d1ea86f07b9386d8df0a69481c37976c74e724bd2bae"
+    },
+    {
+      "path": "e2e/weather.spec.js",
+      "sha256": "42cf14da9f2a5307b3c9a0d4feae79bee8bf37895dd9a5bcc48bdf06e3618cfa"
+    },
+    {
+      "path": "eslint.config.js",
+      "sha256": "d768c58b9969b0d88a5ac17951475ffe97379761100613d4b11dda48c5763196"
+    },
+    {
+      "path": "index.html",
+      "sha256": "613fac2d3991749c650c644cc8b15b0118efaa2b4ec04145149bb5cd1eb48035"
+    },
+    {
+      "path": "package-lock.json",
+      "sha256": "54f64cad05acd035fff074276f2e0ff5dd3ba92570808bf52e75d12a7ef1dbd1"
+    },
+    {
+      "path": "package.json",
+      "sha256": "86522076a34e3490828580a99dee690b51e1eeb00f62beab44ed1ecdffa146fa"
+    },
+    {
+      "path": "playwright.auth.config.js",
+      "sha256": "397e95bb8033eef179dc929bcd129cc97a75ab105a6480c36fa252a867e9653c"
+    },
+    {
+      "path": "playwright.config.js",
+      "sha256": "ae651bab8af58202f4870ad96f0d1e824f26ddaa64fd7e58a9b5377470a86d4f"
+    },
+    {
+      "path": "scripts/configure-local.mjs",
+      "sha256": "2f887307ffcf78d16025eebe1c646a50122b7542b5f6d65f7544f04397ed8e15"
+    },
+    {
+      "path": "scripts/generate-unicode.mjs",
+      "sha256": "8959226ae6e4835e01d06f4ada3b912a3915e4b48d1e1a03cef081068b802690"
+    },
+    {
+      "path": "scripts/local-services.mjs",
+      "sha256": "8ceb140cb0fb034fd39182a3092266bdcb51eb0fca300480542605375c33741b"
+    },
+    {
+      "path": "scripts/serve-auth-test.mjs",
+      "sha256": "e4886af7efc256454a63ea4f1dae0a1fdb4582305698e08ec801f03d293d6371"
+    },
+    {
+      "path": "scripts/serve.js",
+      "sha256": "998886bc35685b4bfb928cdf9636529e6d288a49a841a41f6a6c818c116f003f"
+    },
+    {
+      "path": "scripts/validate-m0.mjs",
+      "sha256": "f96c56648c977a55db1559999bc0780fa0cb11a068b4e2fd6bab3073ddfa66de"
+    },
+    {
+      "path": "scripts/vercel-config.mjs",
+      "sha256": "e35532663ba84ffc759743fca6dc6d23c00b0df61841c680d5c2c4d5f6edff32"
+    },
+    {
+      "path": "scripts/verify-build.mjs",
+      "sha256": "43bba4da6fc4852d4dd2d9ff9407f344f64d3b1e54485a7598e797e195650441"
+    },
+    {
+      "path": "src/App.jsx",
+      "sha256": "94b5d01d64e74772e2c66df72bde4150db24c133503e94df2a6caa49cdaeb15a"
+    },
+    {
+      "path": "src/auth/client.js",
+      "sha256": "e5cd6ca338a297b0c168a193abb15e4cd0a1b3926c22204dad0c0e3a8ac3efe3"
+    },
+    {
+      "path": "src/auth/session.js",
+      "sha256": "23bf7bccf2d7240bf07b13f3911f1eeb4f88d46fa95b992ec818073e83f49e9d"
+    },
+    {
+      "path": "src/components/CitySearch.jsx",
+      "sha256": "0940cf0e57d32795f78818913257a94c52ae48058f4b44f73848be170b8c53b5"
+    },
+    {
+      "path": "src/components/Field.jsx",
+      "sha256": "d987ac930026e9f3cf52c11262472122a540807609f020c80d7dbd96e99e845c"
+    },
+    {
+      "path": "src/components/ImportLocalList.jsx",
+      "sha256": "c1c7f63419a5affe26933fcb380f11fb51fa10acd77b56d9a0afc1c78b31f7f7"
+    },
+    {
+      "path": "src/components/LaundrySettings.jsx",
+      "sha256": "3156faa70a49879992a38337edef590a03e02b20480bd9f13a397654126f7ba7"
+    },
+    {
+      "path": "src/components/TemplateSelection.jsx",
+      "sha256": "14e2389001f403595e1d48d9e4b1a4c9720194282cb6fae3e6532e0e9e24de44"
+    },
+    {
+      "path": "src/components/TripForm.jsx",
+      "sha256": "608536d3fb627468638c892703a1fb1644d70756471a671c50592435d7ed44f2"
+    },
+    {
+      "path": "src/components/WeatherSelection.jsx",
+      "sha256": "ef4d3bb2ff46c1cd1609181b4215c4715505371517a93941de660f53dbeebccb"
+    },
+    {
+      "path": "src/config.js",
+      "sha256": "3806c72328ef18ba0e4946bf3b33325e8c2c27d6b56779bdb68ec72a10dd39ca"
+    },
+    {
+      "path": "src/data/legacy.js",
+      "sha256": "73e09b9744869b77e0ae62d417ab951e4fc2609ccb70a775a95d9c72d9d8e93a"
+    },
+    {
+      "path": "src/data/list-editor.js",
+      "sha256": "c752e28e2beb9c36fe570f728da222ccc878d5dbb96d712c13abaaeade209cf3"
+    },
+    {
+      "path": "src/data/memory/guest.js",
+      "sha256": "251e7bee498e9f8bcb80ead453a318f3136a5642a46e315d75476d6ffdaa0ff6"
+    },
+    {
+      "path": "src/data/repository.js",
+      "sha256": "091f6c0a868adbd4f55310971bc1e80870b4a083d8c6b36474c419a975da2b3f"
+    },
+    {
+      "path": "src/domain/cloud-form.js",
+      "sha256": "725e25d7e6e9c1ca6b933015a475a1c0ccd6ff7d16313b9dd197b19f2d156c7b"
+    },
+    {
+      "path": "src/domain/dates.js",
+      "sha256": "a4078c60ad9fbb6e41050bbf2e37a6cab3d009448bd58bf7e619106a0aa9662d"
+    },
+    {
+      "path": "src/domain/laundry.js",
+      "sha256": "dfdee79866d8b46d26e46074cd66fb51869bdb91ba5a4ff0674c2efa419861f4"
+    },
+    {
+      "path": "src/domain/packing.js",
+      "sha256": "9ff5c0c2eed6c588d22e2ec8b1f81e64f0a0f1912b1e00f699a00315de20e84f"
+    },
+    {
+      "path": "src/domain/recommendations.js",
+      "sha256": "36abd940b58ec65512546f9aa0c8d5bec16f05eee8ab0a572c38fd52de527501"
+    },
+    {
+      "path": "src/domain/seasons.js",
+      "sha256": "606b1163be2d3a23270a6c48e710f53580eeb003c604f73a9b149c9e28cac024"
+    },
+    {
+      "path": "src/domain/unicode-data.js",
+      "sha256": "8bf833b4a2c3f14f503ae803d499e3f12eff56f2683be681bf8c74ecebac15f2"
+    },
+    {
+      "path": "src/domain/unicode.js",
+      "sha256": "18c1c4d0e3c97d1781e45275d6a935a7b1c7d67d1087b84148eff648ff7fa80e"
+    },
+    {
+      "path": "src/domain/validation.js",
+      "sha256": "ab089a70961c0b1591bb90a112635803426c21d4b202b1a1df646791ac764f57"
+    },
+    {
+      "path": "src/domain/weather.js",
+      "sha256": "8aca5a149c5c24c314689fc3fc2b249b68df25bcff2d7f508402a28a29e2e2b7"
+    },
+    {
+      "path": "src/main.jsx",
+      "sha256": "ab19abeec57f646fced7647629930a1ab52453f733b7148e1cd81d1062e8c123"
+    },
+    {
+      "path": "src/pages/Account.jsx",
+      "sha256": "1c7e16715bc0e0a8fe8555482d295fbb27e3d1e82b73415c0ea256e395638db4"
+    },
+    {
+      "path": "src/pages/AuthForm.jsx",
+      "sha256": "f8e5aa05e0c631dd88b8d456c0815aa7e0ea02546ba61cfe88bffd1dc3c3bbaa"
+    },
+    {
+      "path": "src/pages/CopyList.jsx",
+      "sha256": "7653bb23ca534a5fb34dc804650175b9cc72516a06698e117e1790a7d0ff571c"
+    },
+    {
+      "path": "src/pages/GuestPacking.jsx",
+      "sha256": "19c5462ab091f894859680dea0aebb51cb3a00b9797075a30b0f8e54810ce803"
+    },
+    {
+      "path": "src/pages/ListDetail.jsx",
+      "sha256": "2ff67f5327f1ea3caf34072c777dfec9fe1817c606d12b153843ad97b0ff17eb"
+    },
+    {
+      "path": "src/pages/Lists.jsx",
+      "sha256": "0df1779791d32e39083f0597bf66b63c340863066990474b1b94aae98d45fb4c"
+    },
+    {
+      "path": "src/pages/NewList.jsx",
+      "sha256": "90ae747185106d213cc35e4f6bff44361592374d3b596195b9933ab1ae8cefb2"
+    },
+    {
+      "path": "src/pages/SavedListsArea.jsx",
+      "sha256": "647d4a3b6430a49ba41ca035c73308d6ef5645dcd130ee4d16f3a3628a79f4a3"
+    },
+    {
+      "path": "src/pages/TemplateDetail.jsx",
+      "sha256": "af26967fde26e32429b83efb5097b68f607a05ad7d6f5bb48ea3803c9a53e389"
+    },
+    {
+      "path": "src/pages/Templates.jsx",
+      "sha256": "ca21db5194fb8951c74838b3899cab3b3b2dfd7794910399b99e1c76bfd9b3aa"
+    },
+    {
+      "path": "src/services/cities.js",
+      "sha256": "0237ab72a05f71d41b29f5704e316544ad6fa640c1c50b9b4be47a21b562c1e7"
+    },
+    {
+      "path": "src/services/http.js",
+      "sha256": "3b61d1a9fd1cfcc41f0d022ad3ce607e9b82d88a3f3e10c52ff9174b0f8eede2"
+    },
+    {
+      "path": "src/services/weather.js",
+      "sha256": "80c9c70db6195b20e45daae87fe21b1380a6cd4846659c4afe20ef7f9639ec5d"
+    },
+    {
+      "path": "src/styles/main.css",
+      "sha256": "533fd43b109017a9b63ed831ee7517c4815456e4f6d6fe99473d766e111926da"
+    },
+    {
+      "path": "static/favicon.svg",
+      "sha256": "82b04ff0a477177b81dd9ecfc09c799c7a1c7691f72f02ee91373353cca957c9"
+    },
+    {
+      "path": "static/THIRD_PARTY_NOTICES.txt",
+      "sha256": "d382da31b819adacc2dcbc55d84c10297adc2f61490e4b920f647bd7573e7c27"
+    },
+    {
+      "path": "static/travel.svg",
+      "sha256": "f6baa31083755e464f2f1e2cb329a874fd0a620a894ae9c87b8e8671c5878b83"
+    },
+    {
+      "path": "supabase/config.toml",
+      "sha256": "559d34236aaf8022fa9590427df4273dba6be30cc099faa3ff1b5b89c85de346"
+    },
+    {
+      "path": "supabase/functions/delete-account/handler.js",
+      "sha256": "3b0f5b14b85eba6db393c55a546f26d43dd61ce490b04cb64930845688736ee8"
+    },
+    {
+      "path": "supabase/functions/delete-account/index.js",
+      "sha256": "009f6fb62795a4bd2847f44fb9240e71672602f5bf9b4198f551b3f3e9a647cf"
+    },
+    {
+      "path": "supabase/migrations/202612060001_private_schema.sql",
+      "sha256": "e9b4ab85816d9028df56d3c7f7470178f2175d856023bfc6f611ea5d3d94f666"
+    },
+    {
+      "path": "supabase/migrations/202612060002_context_validation.sql",
+      "sha256": "0c3a98efc8a8ed3664eac4276156e2941be3df393399dc97009141f29e2f7062"
+    },
+    {
+      "path": "supabase/migrations/202612060003_item_guard.sql",
+      "sha256": "8f7188a11a9b52ef0abb96c780edb41e049680710be4dfe65258a7d0fa6b1493"
+    },
+    {
+      "path": "supabase/migrations/202612060004_authorization_foundation.sql",
+      "sha256": "274d4448054ed3afaae2b8be2907f172092530cbf6125bd3bc72db05835009b3"
+    },
+    {
+      "path": "supabase/migrations/202612060005_transaction_contracts.sql",
+      "sha256": "bd77c40373b0415e809c72092fe022ef9cda7525532004b90fef521e900ea9de"
+    },
+    {
+      "path": "supabase/migrations/202612060006_unicode_contract.sql",
+      "sha256": "abcea7b713641e17ba6ef1e85c38da4f28b1d3dfd15dc7252b46cd5113d4832a"
+    },
+    {
+      "path": "supabase/migrations/202612060007_private_api.sql",
+      "sha256": "eda406acd2fa9bdf746bd70801420e865afd5b52d1aeaec54de2f6fe5de09493"
+    },
+    {
+      "path": "supabase/migrations/202612060008_deferred_guards.sql",
+      "sha256": "e6e332a8d863c6ba55a9e380785dd8c1967f102795da64d482fd563e867c2688"
+    },
+    {
+      "path": "supabase/migrations/202612060009_forecast_provenance.sql",
+      "sha256": "50c93ac4a5268ac598c38cfc80fbfed86841fdccae21e1b0d702f8e9982ce8b7"
+    },
+    {
+      "path": "supabase/migrations/202612060010_weekly_cleanup.sql",
+      "sha256": "d0fea67bf222f110e0acf72db0da71d6e5f5b183eb65df783f9747f951f32dec"
+    },
+    {
+      "path": "test/app.test.js",
+      "sha256": "15a9f40e1b0db2408f12fc8c8b62c21f0745851e234dee96ef7c55e561b4f5f5"
+    },
+    {
+      "path": "test/cities.test.js",
+      "sha256": "e42f06c0147ed7adc0fe1e0de1c6ac83dd75d190c1989a5e2716c3dc15c65beb"
+    },
+    {
+      "path": "test/cloud-form.test.js",
+      "sha256": "391818a77530ac61d37f6e749eae79e8ceb10bfdc9cf6ce2d5520c33e300f41b"
+    },
+    {
+      "path": "test/components/App.spec.jsx",
+      "sha256": "58ea63e0e1bdfc7375b5505d33516c76c85ba0a00e585253a7d33109f7bf8b20"
+    },
+    {
+      "path": "test/components/Auth.spec.jsx",
+      "sha256": "044b56d813482663aa4a900e09508f7becfc8dd40a68b7b3a2707f094e3d37a4"
+    },
+    {
+      "path": "test/components/CitySearch.spec.jsx",
+      "sha256": "4f6657f1e3707e787d0e4eeb66e66e4d0fd2df763a9b45e4d653d79291847f28"
+    },
+    {
+      "path": "test/components/ImportLocalList.spec.jsx",
+      "sha256": "c67a67e76358e0cf5c23557964c78ca7f2fc0731b0b821f302b9bd9282cfa926"
+    },
+    {
+      "path": "test/components/LaundrySettings.spec.jsx",
+      "sha256": "7ba3ca5850cab06d5f80b2106510000bbe952c71777e888dcd55349e5d26d977"
+    },
+    {
+      "path": "test/components/SavedLists.spec.jsx",
+      "sha256": "7ea210ef0a02b4a9469e23b4e589479408c0933a36e464cca60e3406cacc0fc9"
+    },
+    {
+      "path": "test/components/setup.js",
+      "sha256": "ae4b6b92c8c0f06526032b2dedeb4fb0e93b85af2a138a423386f2e36894a685"
+    },
+    {
+      "path": "test/components/Templates.spec.jsx",
+      "sha256": "9587dfe792bbfaa687aae8562089d445e4abbe078772a75c8271202b2c339ac0"
+    },
+    {
+      "path": "test/components/WeatherSelection.spec.jsx",
+      "sha256": "bd4de1168c585cd8ed53781799a65c8a37918e97eaad1a3c569ef3e9a9a58d4e"
+    },
+    {
+      "path": "test/config.test.js",
+      "sha256": "d235e1b9d9a6e8849a62fc3d2ae504488e47fc47aaa60ada1de37b752bc27ec7"
+    },
+    {
+      "path": "test/deletion.test.js",
+      "sha256": "54e7146b0d3ece698337c21419fecf672841a41e94a109066b98c230c60eff1f"
+    },
+    {
+      "path": "test/domain.test.js",
+      "sha256": "4a735af89787e6ad6e73692b6d76f74e4f6eb2c395b42d13040a689fc95b0d9a"
+    },
+    {
+      "path": "test/fixtures/v1/baseline.json",
+      "sha256": "07d178dbd2ab1f37d613b0e1b76fa04ff9dd46669d0545dd08ba26ae82b84e05"
+    },
+    {
+      "path": "test/integration/account-delete-edge.test.js",
+      "sha256": "ecdf29f0c47887b782b1324b70c17cba6e999c002beea3e203c019002c214b05"
+    },
+    {
+      "path": "test/integration/account-delete.test.js",
+      "sha256": "2ed1521f7ef324d786f236179b99621772b4ae84a0424eff8d1cb960f7d69caa"
+    },
+    {
+      "path": "test/integration/auth-sdk.test.js",
+      "sha256": "4f486b715c9dd8a2a5fc4c9d7e85afb2375ef8f46f4957aef6d3929e74f896ee"
+    },
+    {
+      "path": "test/integration/authorization-contract.test.js",
+      "sha256": "bc528e2d7d6d637ffedcf30671f423259665c26357a45056bff4591a08d25ed6"
+    },
+    {
+      "path": "test/integration/cleanup-contract.test.js",
+      "sha256": "a07ba0897fad4b74d903a7b82646f5874604988867b683d122eb118b6afdf5ee"
+    },
+    {
+      "path": "test/integration/duplicate.test.js",
+      "sha256": "4dfed93e3f1c2435c6a7f06979c6ebb886b4c66b2c30bf5d2d71deb463eabaf6"
+    },
+    {
+      "path": "test/integration/helpers.js",
+      "sha256": "2748fcc617947d6a40c001b6fa59d71b12fff1cc15c75de83c22437a78d57168"
+    },
+    {
+      "path": "test/integration/migrations.test.js",
+      "sha256": "44599d5741d2e519f64b97688cc8704a4e6988b4488218f9a9df464687000b51"
+    },
+    {
+      "path": "test/integration/recovery.test.js",
+      "sha256": "6fa0a6f5e652e61b2aab936fee4ccaaaddbdf3d3ae361e1ade093b7a1ca372ec"
+    },
+    {
+      "path": "test/integration/rls.test.js",
+      "sha256": "56730798602d7ec1658544e73c925f26077d3bf634875126e409dd97a1cade4d"
+    },
+    {
+      "path": "test/integration/saves.test.js",
+      "sha256": "58f2ef77974816a4b277ae23f8109807bf86cd3de1106d8f26f13ac4ded31d7b"
+    },
+    {
+      "path": "test/integration/schema.test.js",
+      "sha256": "edac871b1e2dc18298bd739220d36ea440640dd4fb834fe13ceee78920ae38e5"
+    },
+    {
+      "path": "test/integration/security.test.js",
+      "sha256": "67ecb40aea4ecee9dfd6affaba80e75e07ef3dadbe96b485f7539be1a7f2e782"
+    },
+    {
+      "path": "test/integration/services.test.js",
+      "sha256": "092b956f40e161d986e297de31e93d0aea822864fdc795729c49c2cc7cf28169"
+    },
+    {
+      "path": "test/integration/templates.test.js",
+      "sha256": "a42181c21b3cadd6f9679e23c31d5a76b470b24665b6897e228759020a22133f"
+    },
+    {
+      "path": "test/integration/transactions.test.js",
+      "sha256": "b122f4fc94e5e53b23c9c0105c76b5f56ede094ed733d97252af6e78c3af0ed1"
+    },
+    {
+      "path": "test/laundry.test.js",
+      "sha256": "d9321bfc4652aaae6c63c1c41a0e397a51def23e019f80c5c0c3375b1b135417"
+    },
+    {
+      "path": "test/legacy-import.test.js",
+      "sha256": "65a24447d9070e614bd1bc9982dc64cccb4349c9c57926c80a3e18b7aad69139"
+    },
+    {
+      "path": "test/list-editor.test.js",
+      "sha256": "20f75ee94c7e492cbb34041f1866b4e4580d5626f4cf936b6cf8bbb1c841d9a1"
+    },
+    {
+      "path": "test/m1-dates.test.js",
+      "sha256": "af59c9c9be08a26c16985cdc9f7b1ac92059210ed9c0252eac08a7cfe71bd5e0"
+    },
+    {
+      "path": "test/m1-domain.test.js",
+      "sha256": "a61167605f2aa599bacced413752f294f99009086559e5da619536d486707895"
+    },
+    {
+      "path": "test/release-config.test.js",
+      "sha256": "583fbe6c01714cc9bd797567ce30faeaf5f1df537356b51b3a0f07a9d474b357"
+    },
+    {
+      "path": "test/repository.test.js",
+      "sha256": "ae34a72c21e3c0140dd3b772ce35a8f9744e0064af6140242f25155ab263da99"
+    },
+    {
+      "path": "test/session.test.js",
+      "sha256": "e9ad41cc7897efef26b5d1cde3127e688828a9b180994533fadff075696ac44a"
+    },
+    {
+      "path": "test/static.test.js",
+      "sha256": "9b1f662f97bdb04a03c9627aa74e0d3a2b407da5cc24ec6bb781033424e8b42b"
+    },
+    {
+      "path": "test/storage.test.js",
+      "sha256": "22c44bdec07a0bb3b95fe738ce8f090e7cdf0483b7a13feb00c009d3a46be75d"
+    },
+    {
+      "path": "test/unicode.test.js",
+      "sha256": "daa599baaa7430d75d129af83f432360826916c20c770d70f81e8e9760bc2f9c"
+    },
+    {
+      "path": "test/weather.test.js",
+      "sha256": "0c013f3d2b3a9d5d604979b732220b5d843603bc66761253fac7f504a64276b8"
+    },
+    {
+      "path": "vercel.ts",
+      "sha256": "cc7b381b3366a27daa55abb901149ab75cc4c0ddec629525283dc17fbf25e894"
+    },
+    {
+      "path": "vite.config.js",
+      "sha256": "a786ab550103c603889c41e8d8b39bfdd7e6c2babd477210f7d32ecc197bd04c"
+    }
+  ],
+  "aggregateSha256": "358627be03530c471c1ea89b05aa3b95baf66d0a941a69d5ed0010665d51802c"
+}

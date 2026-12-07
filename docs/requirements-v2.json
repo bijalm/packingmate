@@ -1,0 +1,2789 @@
+{
+  "date": "2026-12-06",
+  "status": "M0 document mapping; V2 features not tested",
+  "criteria": [
+    {
+      "id": "AC-01",
+      "expected": "Guest generation accepts whole-number duration 1–30 and requires one existing trip type and manual Hot/Mild/Cold; trim duration whitespace. Reject blank/text/fractional/zero/negative/31, missing or unsupported enums with associated field errors and no checklist mutation. Authenticated date-derived duration and optional type follow V2-AC-TRIP-01–03/06 instead.",
+      "implementationTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-13",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "AC-02",
+      "expected": "Normal generation includes all seven base entries in the generation tables, categories and quantities as specified; Hot replaces Shirts with Lightweight shirts. Apply approved laundry reduction and initial fixed-template collision overrides only in authenticated V2.",
+      "implementationTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-20",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-20",
+        "V2-13",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "AC-03",
+      "expected": "Without laundry or template overrides, 1/3/30-day trips produce 1/3/30 shirts (or Lightweight shirts), sock pairs and underwear sets respectively. Authenticated laundry/template overrides follow V2-AC-LAUNDRY-01–03 and V2-AC-TPL-02; guest quantities remain duration-based.",
+      "implementationTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-20",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-20",
+        "V2-13",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "AC-04",
+      "expected": "Each selected Beach/City/Hiking/Business type contributes exactly its table entries, with no other type's additions. Authenticated omission contributes none; guest omission fails validation.",
+      "implementationTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-20",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-20",
+        "V2-13",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "AC-05",
+      "expected": "Each weather selection applies exactly its weather rules. Hot weather contains Lightweight shirts and Sunscreen, with no separate Shirts entry. Mild includes Light jacket; Cold includes Warm coat and Gloves (pair).",
+      "implementationTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-19",
+        "V2-20",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-19",
+        "V2-20",
+        "V2-13",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "AC-06",
+      "expected": "Checking and unchecking any entry updates its packed state for its entire quantity and recalculates progress.",
+      "implementationTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-13",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "AC-07",
+      "expected": "Adding a valid custom item displays its trimmed name, chosen category, quantity and unchecked state. Empty names, case-insensitive duplicates, missing categories and invalid quantities are rejected without changing the list. Any entry can be removed.",
+      "implementationTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-13",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "AC-08",
+      "expected": "With 1 of 3 entries packed, progress is 33%; with 2 of 3, it is 67%. Adding an unpacked fourth entry to the latter list produces 50%. An empty list is 0%, and all entries packed is 100%, regardless of quantities.",
+      "implementationTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-20",
+        "V2-13",
+        "V2-22"
+      ],
+      "testTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-20",
+        "V2-13",
+        "V2-22",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "AC-09",
+      "expected": "For authenticated lists, after acknowledged Save/checklist autosave, reload or a second same-account browser context restores saved trip inputs, generated context, actual entries/quantities, custom additions, removals and packed states; derive progress from restored items. Unsaved trip edits do not become saved via checklist autosave. Guests reset on reload under V2-AC-GUEST-01.",
+      "implementationTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-13",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "AC-10",
+      "expected": "At viewport widths of 320px and 1280px, the page has no horizontal scrolling and all inputs, item names, quantities, checkboxes and actions remain visible or reachable through vertical scrolling. All controls have accessible labels and are operable by keyboard with a visible focus indicator.",
+      "implementationTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-13",
+        "V2-23",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "AC-11",
+      "expected": "Input changes alone leave the current checklist unchanged. First successful generation needs no replacement confirmation. Subsequent Generate always prompts, including unchanged inputs or an empty previously generated list. Warn that custom items, removals, template contributions and packed states will be discarded. Cancel preserves items/packed states and leaves draft inputs available; confirm regenerates from current validated inputs with every entry unpacked. Test repeated cancel/confirm/Escape and preserve generation marker on an emptied list.",
+      "implementationTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-13",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "AC-12",
+      "expected": "Malformed/unsupported legacy browser data is not restored into guest state, uploaded or deleted automatically. Memory-only guest generation/editing works with browser storage denied. Failed authenticated reads/writes display an error without false success or loss of the current in-memory draft; unit preference failure leaves current-session switching usable. Legacy import validation follows V2-AC-IMPORT-02.",
+      "implementationTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-13",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-GUEST-01",
+      "expected": "Generate/edit/pack a guest list normally; reload or open a fresh page and observe blank original guest inputs, no checklist and 0% progress. Guest packing reads/writes neither browser storage nor cloud storage, with storage both available and denied. A pre-existing `packmate.state` does not silently restore the guest UI.",
+      "implementationTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-10",
+        "V2-11",
+        "V2-13",
+        "V2-14"
+      ],
+      "testTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-10",
+        "V2-11",
+        "V2-13",
+        "V2-14",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-GUEST-02",
+      "expected": "The guest UI states that packing work is temporary and login is required to save. An unauthenticated save persists no packing contents. Unit preference persistence contains no guest packing data. Existing account-transition prompts still protect unsaved in-memory work, with no automatic upload.",
+      "implementationTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-10",
+        "V2-11",
+        "V2-13",
+        "V2-14"
+      ],
+      "testTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-10",
+        "V2-11",
+        "V2-13",
+        "V2-14",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-GUEST-03",
+      "expected": "Retain the current temporary checklist in application memory during in-app login and then offer an explicit Save this list action; login alone does not upload it. Before saving require a valid title, resolved city, upcoming start/end dates and available capacity under the 15-list/200-entry rules. Save actual entries, quantities, packed states and generation context without regeneration or rescaling. Incomplete/invalid fields, canceled save or database failure create no partial records and retain the current in-memory draft. No intermediate browser-storage packing snapshot is created; reload still loses unsaved work. Keep current trip details separate from the inputs that produced the preserved checklist.",
+      "implementationTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-10",
+        "V2-11",
+        "V2-13",
+        "V2-14"
+      ],
+      "testTasks": [
+        "V2-04",
+        "V2-05",
+        "V2-10",
+        "V2-11",
+        "V2-13",
+        "V2-14",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-IMPORT-01",
+      "expected": "With a valid existing V1 snapshot, a guest session starts empty. A snapshot with no generation history and no checklist items is a form-only draft, whether completely blank or partially filled: no import offer or cloud record, and original browser bytes remain unchanged. A previously generated checklist emptied by the user remains importable. After login, an eligible import offer identifies the destination account and requires consent; cancel creates no cloud list and changes no local data. Confirming a valid import preserves actual contents/progress and input snapshots in a new owner-isolated list, without forced city/date completion or generation. Anonymous callers cannot import into any account.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-14",
+        "V2-26"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-14",
+        "V2-21",
+        "V2-24",
+        "V2-26",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-IMPORT-02",
+      "expected": "Import retry after network failure, lost acknowledgement or repeated submission creates at most one cloud list for the same account/import key. Database failure or account/item capacity rejection leaves no partial list/items. The original local snapshot remains after both success and failure; success suppresses a duplicate new-import offer for that account/snapshot. Invalid/unsupported data and unavailable storage produce a safe explanation, with no automatic upload/deletion or new guest packing persistence.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-14",
+        "V2-26"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-14",
+        "V2-21",
+        "V2-24",
+        "V2-26",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-IMPORT-03",
+      "expected": "Given an imported list with no city/dates, viewing, toggling packed entries, adding/removing valid items and saving those edits succeed with no forced trip-field completion or regeneration. Attempts to regenerate or save a duplicate without resolved city/valid upcoming dates are rejected with field errors and no partial mutation/copy. After valid fields are supplied, duplication preserves actual quantities under V2-AC-DUP-03 principles, while regeneration follows explicit confirmation and approved recommendation rules. Cancel preserves the source checklist.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-14",
+        "V2-26"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-14",
+        "V2-21",
+        "V2-24",
+        "V2-26",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-AUTH-01",
+      "expected": "Valid email/password registration succeeds without email confirmation or sending a confirmation message. The user can access their authenticated account and subsequently log in/out with those credentials. Invalid credentials fail without protected-data exposure. The UI requests an email address and password, not an arbitrary username. Social login is not offered. No email ownership verification is claimed.",
+      "implementationTasks": [
+        "V2-10"
+      ],
+      "testTasks": [
+        "V2-10",
+        "V2-21",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-AUTH-02",
+      "expected": "Registration explains that initial V2 provides no forgotten-password recovery/reset. No recovery link, reset-email action or password-recovery route is offered. Signup/login require no SMTP/domain configuration or outgoing account email. Passwords are handled by Supabase Auth, not stored in application tables, browser packing snapshots or logs. This explicitly replaces the earlier approved email-recovery criterion.",
+      "implementationTasks": [
+        "V2-10"
+      ],
+      "testTasks": [
+        "V2-10",
+        "V2-21",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-AUTH-03",
+      "expected": "Reloading the same browser restores a valid persistent SDK session. Without an authenticated session, guest generation and checklist editing remain available in temporary memory, without packing-state restoration after reload (V2-AC-GUEST-01–02).",
+      "implementationTasks": [
+        "V2-10"
+      ],
+      "testTasks": [
+        "V2-10",
+        "V2-21",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-AUTH-04",
+      "expected": "If login or logout would discard unsaved work, canceling the warning preserves the draft and account context. Confirmed logout clears account-specific lists/caches from the UI. Late responses from the prior account cannot populate the new account's UI.",
+      "implementationTasks": [
+        "V2-10",
+        "V2-11",
+        "V2-12"
+      ],
+      "testTasks": [
+        "V2-10",
+        "V2-11",
+        "V2-12",
+        "V2-21",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-AUTH-05",
+      "expected": "With an expired session, protected mutations are not committed and the unsaved draft remains available in the current session. Reauthentication to its original account permits recovery; signing into another account never attaches or submits that draft to that account.",
+      "implementationTasks": [
+        "V2-10",
+        "V2-11",
+        "V2-12"
+      ],
+      "testTasks": [
+        "V2-10",
+        "V2-11",
+        "V2-12",
+        "V2-21",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-AUTH-06",
+      "expected": "Login never uploads current in-memory guest work or old browser data automatically. Guest Save this list and legacy import each require explicit consent naming the target account; cancellation preserves source work and cloud data. Follow V2-AC-GUEST-03 and V2-AC-IMPORT-01–03.",
+      "implementationTasks": [
+        "V2-10",
+        "V2-11",
+        "V2-12",
+        "V2-14"
+      ],
+      "testTasks": [
+        "V2-10",
+        "V2-11",
+        "V2-12",
+        "V2-14",
+        "V2-21",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-LIST-01",
+      "expected": "Saving a valid named list makes its acknowledged contents available after reload and in a second authenticated browser context for the same account. Another account cannot read, change or delete it, including through direct API requests and child-item IDs. Guest packing is memory-only and cannot be saved without authentication.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30",
+        "V2-21",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-LIST-02",
+      "expected": "Unsaved title/trip-detail edits remain drafts until Save. Neither editing nor saving those details changes existing checklist entries. An automatic checklist save leaves the persisted trip details unchanged until explicitly saved; the existing generated-input snapshot remains accurate.",
+      "implementationTasks": [
+        "V2-17",
+        "V2-07",
+        "V2-08",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-17",
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30",
+        "V2-21",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-LIST-03",
+      "expected": "A valid checklist mutation starts an automatic save. Saved appears only after acknowledgement. A rejected/failed save displays Unsaved and retains the current draft; invalid input does not mutate or save the list.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30",
+        "V2-21",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-LIST-04",
+      "expected": "Given two clients with revision N, after one successfully changes the list, a write using stale revision N is rejected without overwriting the stored version. The second client's draft remains visible. Canceling reload preserves it; confirming reload replaces it with the latest saved version. Item changes and regeneration participate in the same revision checks.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30",
+        "V2-21",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-LIST-05",
+      "expected": "A user with 14 saved lists can create a fifteenth; with 15, further creation, duplication or import is rejected without partial records. Concurrent creation cannot exceed 15. Confirmed successful deletion frees a slot.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30",
+        "V2-21",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-LIST-06",
+      "expected": "A resulting list with 200 entries is accepted; an operation that would produce 201 is rejected atomically without truncation or partial mutation. The same limit applies through direct API calls and approved template/import/duplicate operations.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30",
+        "V2-21",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-LIST-07",
+      "expected": "Trimmed titles of 1 and 100 characters are accepted; blank or 101-character titles are rejected without changing saved data. Two lists may have the same title and retain independent IDs and contents. Verify client/database agreement on Unicode boundary examples before implementation is accepted.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30",
+        "V2-21",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-LIST-08",
+      "expected": "Canceling deletion retains the list and its entries. Confirming a successful deletion removes that list and its child entries, leaves other lists untouched and provides no trash/restore action. A database failure keeps the operation visibly unsuccessful and permits retry.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-12",
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30",
+        "V2-21",
+        "V2-24",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-DUP-01",
+      "expected": "Duplicating a saved edited list copies its saved trip fields and actual entries/quantities, preserves removals and recommendation keys, creates fresh IDs and sets all packed flags false. The source is unchanged; changing either list afterward does not change the other.",
+      "implementationTasks": [
+        "V2-08",
+        "V2-15",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-08",
+        "V2-09",
+        "V2-15",
+        "V2-30",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-DUP-02",
+      "expected": "Before copying a source with unsaved changes, require saving or discarding those changes; cancellation creates no copy. Offer `Copy of [source title]` as an editable suggestion, require a valid final title, and enforce the 15-list account limit atomically. Unauthorized source IDs and failed transactions create no partial copy.",
+      "implementationTasks": [
+        "V2-08",
+        "V2-15",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-08",
+        "V2-09",
+        "V2-15",
+        "V2-30",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-DUP-03",
+      "expected": "Duplicating a completed season-only list retains its destination and actual checklist quantities but requires new start/end dates before saving the copy. Validate the new range using the approved destination-local upcoming-date and inclusive 1–30 day rules; derive the new trip duration from those dates. Missing/invalid dates create no partial copy; cancel creates nothing and leaves the source unchanged. All copied entries start unpacked. Changing dates or retrieving weather does not regenerate items or rescale their copied quantities; only an explicitly confirmed later regeneration creates fresh recommendations. Do not reconstruct or copy removed original dates.",
+      "implementationTasks": [
+        "V2-08",
+        "V2-15",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-08",
+        "V2-09",
+        "V2-15",
+        "V2-30",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TPL-01",
+      "expected": "A user can create a private template manually or from a saved checklist and add, remove or edit its item definitions. A checklist-derived template contains its actual remaining entries with fixed quantities and excludes dates, destination and packed states. A template with five shirts contributes five shirts regardless of the new trip's duration or laundry setting.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-16"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-16",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TPL-02",
+      "expected": "Applying a template during new-list creation combines its items with the new trip's recommendations and previews the result before saving. A template `Shirts` entry with quantity 5 and a matching generated `Shirts` entry with quantity 3 produces exactly one entry using the template category and quantity 5. Names differing only in surrounding whitespace or case also collide. Nonmatching recommendations remain, and every resulting entry starts unpacked.",
+      "implementationTasks": [
+        "V2-20",
+        "V2-07",
+        "V2-08",
+        "V2-16"
+      ],
+      "testTasks": [
+        "V2-20",
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-16",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TPL-03",
+      "expected": "Applying a template to an existing generated list is unavailable. Editing the source template does not change a list already created from it. Another account cannot read, modify, delete or apply a private template through UI or direct API requests, including guessed child IDs.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-16"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-16",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TPL-04",
+      "expected": "Creating a tenth template is allowed; creating an eleventh is rejected, including concurrent requests. A template containing 200 entries is accepted; a mutation producing 201 is rejected without changing existing contents. Templates do not consume saved-list slots. Combined list generation respects V2-AC-LIST-06 after collision resolution and leaves no partial records on failure.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-16"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-16",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TPL-05",
+      "expected": "Template item creation/editing rejects empty names, invalid categories, non-positive/fractional quantities and names duplicating another template item under the existing normalization rule. An unchanged item's own name is not treated as a duplicate of itself. Invalid edits leave the template unchanged.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-16"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-16",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TPL-06",
+      "expected": "Trimmed template titles of 1 and 100 characters are accepted; blank or 101-character titles are rejected without changing stored data. Duplicate titles are accepted and identify independent templates by ID. Client/database character counts agree with the list-title rule, including the same Unicode boundary examples.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-16"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-16",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TPL-07",
+      "expected": "Saving a template with zero items is rejected; saving one valid item succeeds. An empty unsaved editing draft is allowed, but attempting to save after removing the last item leaves the previously saved template intact. Creating a template from an empty saved checklist requires adding an item before persistence.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-16"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-16",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TPL-08",
+      "expected": "Canceling template deletion preserves the template and its child entries. Confirmed successful deletion removes both and frees a template slot without changing lists previously created from it. Deletion failure displays an error and does not claim success; no trash/restore is available.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-16"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-16",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TPL-09",
+      "expected": "For a list initially created using a template, changing inputs does not change its entries. The regeneration warning explains that template contributions will be discarded. Cancel preserves all entries and packed states; confirm produces only normal recommendations for the current validated inputs, with every entry unpacked. Template-only entries disappear; template quantity/category overrides do not survive. Editing or deleting the original template does not change this behavior.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-16"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-16",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TRIP-01",
+      "expected": "Saving a new authenticated list with no selected city, no start date or no end date is rejected with associated field errors and no partial saved list. With a selected city and both dates, missing-field validation passes; other approved input rules still apply. Guest generation does not acquire these new requirements. An imported legacy list lacking these fields opens with its actual checklist intact and without forced regeneration.",
+      "implementationTasks": [
+        "V2-17",
+        "V2-18",
+        "V2-07",
+        "V2-08",
+        "V2-13",
+        "V2-15",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-17",
+        "V2-18",
+        "V2-07",
+        "V2-08",
+        "V2-13",
+        "V2-15",
+        "V2-30",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-CITY-01",
+      "expected": "Simulated search timeout, request failure and no matching results leave current trip-detail inputs intact, show an appropriate explanation and provide a keyboard-reachable retry action. Without a resolved city, saving a new cloud list is rejected without partial records. Successful retry and explicit result selection supply the resolved destination needed for validation. Guest generation remains usable while search is unavailable. No manual-text destination bypass or guessed location metadata is offered.",
+      "implementationTasks": [
+        "V2-18",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-18",
+        "V2-13",
+        "V2-21",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TRIP-02",
+      "expected": "A same-day range produces duration 1, June 10–12 produces 3, and June 1–30 produces 30. June 1–July 1 (31 days) and end-before-start are rejected with a field error and no list creation/replacement. Verify leap-day and daylight-saving boundary ranges using calendar-day counting. Standard daily clothing recommendations use the derived duration; laundry and template overrides follow their separately approved rules. Invalid ranges do not trigger a forecast request.",
+      "implementationTasks": [
+        "V2-17",
+        "V2-07",
+        "V2-08",
+        "V2-13",
+        "V2-15",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-17",
+        "V2-07",
+        "V2-08",
+        "V2-13",
+        "V2-15",
+        "V2-30",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TRIP-06",
+      "expected": "Authenticated generation succeeds with no selected trip type when other inputs are valid. Before any template merge, the output contains exactly base/effective-weather items and no type-only additions. Each individual Beach/City/Hiking/Business choice produces exactly its existing additions; invalid or multi-valued type inputs are rejected without list mutation. Changing the selection alone does not alter the checklist. Verify all five cases (none plus four choices) across Hot/Mild/Cold and 1/3/30-day durations, with existing Hot-shirt and quantity rules. Guest generation still rejects a missing trip type under AC-01.",
+      "implementationTasks": [
+        "V2-17",
+        "V2-07",
+        "V2-08",
+        "V2-13",
+        "V2-15",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-17",
+        "V2-07",
+        "V2-08",
+        "V2-13",
+        "V2-15",
+        "V2-30",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-WEATHER-01",
+      "expected": "Complete usable coverage of all requested trip dates permits automatic classification under V2-AC-WEATHER-02. A missing date, null required value, or range extending beyond returned coverage prevents automatic weather and prompts for manual Hot/Mild/Cold selection with an explanation. Generation without a manual selection in this fallback state is rejected without changing the checklist; choosing one applies exactly its existing weather recommendations. Verify full/partial/zero coverage and a 30-day trip beyond available forecasts, without extrapolating missing dates. Forecast refresh alone never regenerates existing entries. Classification follows V2-AC-WEATHER-02; manual override follows V2-AC-WEATHER-04.",
+      "implementationTasks": [
+        "V2-19",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-19",
+        "V2-13",
+        "V2-21",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-WEATHER-02",
+      "expected": "With complete usable daily means, classify trip averages below 10°C as Cold, exactly 10°C through below 25°C as Mild, and exactly 25°C or higher as Hot. Test averages 9.99, 10, 24.99 and 25°C; daily means 5 and 15°C yield Mild (average 10°C), while 20 and 30°C yield Hot (average 25°C). Missing/non-finite required values trigger V2-AC-WEATHER-01 fallback rather than averaging only available days. Classification uses values before display rounding and no extreme-based category override.",
+      "implementationTasks": [
+        "V2-19",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-19",
+        "V2-13",
+        "V2-21",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-WEATHER-03",
+      "expected": "With no saved unit preference, display Celsius and a labeled °C/°F switch. Show temperatures to one decimal place: 10°C displays as 10.0°C or 50.0°F; 25°C as 25.0°C or 77.0°F. Switching preserves the underlying average, effective category, checklist, quantities and packed states, including near-boundary values that round to a threshold. A chosen unit survives reload in the same browser when storage is available, without writing a cloud account preference. With denied/unavailable preference storage, switching still works in memory for the current session and does not prevent packing or forecast use.",
+      "implementationTasks": [
+        "V2-19",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-19",
+        "V2-13",
+        "V2-21",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-WEATHER-04",
+      "expected": "With complete forecast-derived Hot weather, the user can select manual Cold and save it. Reloading or opening the list on another authenticated device restores manual Cold; refreshing a Hot forecast or switching °C/°F does not replace it. Choosing Use forecast is required to return to automatic weather; only complete usable coverage supplies an automatic category. With unavailable/incomplete coverage, explain the limitation and require a valid manual category for generation. Selecting/saving either weather mode alone preserves existing items, quantities and packed states; confirmed regeneration uses the chosen effective category and resets entries per AC-11. A checkbox autosave does not implicitly save an unsaved manual-weather edit.",
+      "implementationTasks": [
+        "V2-19",
+        "V2-12",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-19",
+        "V2-12",
+        "V2-13",
+        "V2-21",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-LAUNDRY-01",
+      "expected": "A 10-day trip with washing every 3 days generates 3 shirts, 3 sock pairs and 3 underwear sets; Hot uses Lightweight shirts with the same quantity. A 1-day trip with interval 3 generates 1 of each, a 3-day trip with interval 3 generates 3, a 4-day trip with interval 3 generates 3, and a 30-day trip with interval 7 generates 7. Interval 1 yields 1 per daily clothing entry. Without laundry or when the interval exceeds duration, daily quantities equal duration. All other normal recommendations are unchanged; no spare quantity is added.",
+      "implementationTasks": [
+        "V2-20",
+        "V2-07",
+        "V2-12",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-20",
+        "V2-07",
+        "V2-12",
+        "V2-13",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-LAUNDRY-02",
+      "expected": "With laundry enabled, blank, nonnumeric, fractional, zero or negative wash intervals are rejected with a field error and no checklist mutation or generation save. With laundry disabled, no interval is required or applied. Saving a laundry-setting change leaves existing items and their generated-input snapshot unchanged; canceling subsequent replacement preserves the checklist, while confirming recomputes normal quantities and resets packed states.",
+      "implementationTasks": [
+        "V2-20",
+        "V2-07",
+        "V2-12",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-20",
+        "V2-07",
+        "V2-12",
+        "V2-13",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-LAUNDRY-03",
+      "expected": "Custom and template quantities remain fixed when laundry changes. For a 10-day Mild trip with interval 3 and a matching template Shirts quantity 5, initial template generation retains quantity 5, while unmatched generated daily clothing uses 3. Toggling an entry still packs its whole quantity, and progress uses packed-entry count rather than garment count. Guest daily quantities remain governed by AC-03.",
+      "implementationTasks": [
+        "V2-20",
+        "V2-07",
+        "V2-12",
+        "V2-13"
+      ],
+      "testTasks": [
+        "V2-20",
+        "V2-07",
+        "V2-12",
+        "V2-13",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TRIP-03",
+      "expected": "For a selected destination timezone, a newly authored cloud trip starting yesterday is rejected without a saved record; a trip starting today or later passes this rule, subject to other validation. Previously saved trips remain accessible after their dates pass. Verify destination-local midnight boundaries independently of browser timezone.",
+      "implementationTasks": [
+        "V2-17",
+        "V2-07",
+        "V2-08",
+        "V2-13",
+        "V2-15",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-17",
+        "V2-07",
+        "V2-08",
+        "V2-13",
+        "V2-15",
+        "V2-30",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TRIP-04",
+      "expected": "The next weekly cleanup after a trip ends in its destination timezone removes exact start/end dates and redundant structured copies from active storage, while retaining duration, checklist, packed states and the season defined in V2-AC-TRIP-05. Under normal uninterrupted service this occurs within seven days. After cleanup, API reads cannot retrieve removed dates and duplication cannot copy them. Re-running cleanup preserves the same result without regenerating the checklist. Test eligible/ineligible destination-local date boundaries and an owner who never logs in. After a missed run due to failure, outage or pause, overdue cleanup completes before affected lists are returned; a failed catch-up does not disclose their expired dates. Apply V2-AC-PRIVACY-03; provider configuration and execution evidence are release verification tasks.",
+      "implementationTasks": [
+        "V2-17",
+        "V2-07",
+        "V2-08",
+        "V2-13",
+        "V2-15",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-17",
+        "V2-07",
+        "V2-08",
+        "V2-13",
+        "V2-15",
+        "V2-30",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TRIP-05",
+      "expected": "Derive the retained season from the original start month and destination hemisphere using the mapping above. Northern June starts yield Summer; southern June starts yield Winter; equatorial June starts yield Summer. An August 31–September 2 northern trip retains Summer. Test all 12 months in both hemispheres, latitude zero and season-boundary starts. Cleanup retains the computed season after removing dates; no regional weather-season inference is performed.",
+      "implementationTasks": [
+        "V2-17",
+        "V2-07",
+        "V2-08",
+        "V2-13",
+        "V2-15",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-17",
+        "V2-07",
+        "V2-08",
+        "V2-13",
+        "V2-15",
+        "V2-30",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TRIP-07",
+      "expected": "Regenerating an existing completed season-only list first requires new valid upcoming dates using the selected destination timezone and inclusive 1–30 day rules. Invalid/missing dates do not replace the checklist. With valid inputs, show the existing replacement confirmation; cancel preserves the checklist and packed states, while confirm creates fresh normal recommendations and resets progress to 0%. Discard prior custom edits, removals and template contributions under AC-11. Date edits alone never replace entries, and original removed dates are not reconstructed. Apply normal weather/laundry rules and atomic revision checks.",
+      "implementationTasks": [
+        "V2-17",
+        "V2-07",
+        "V2-08",
+        "V2-13",
+        "V2-15",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-17",
+        "V2-07",
+        "V2-08",
+        "V2-13",
+        "V2-15",
+        "V2-30",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-SERVICE-01",
+      "expected": "Document the selected free plans, US database region, relevant quotas/attribution/retention and isolated preview configuration. Client assets contain only intentionally public identifiers, never admin credentials. Simulated provider quota failures preserve packing data and produce honest save/auth errors or manual weather fallback, with no automatic paid upgrade. Resend/SMTP integration and sending-domain purchase are absent.",
+      "implementationTasks": [
+        "V2-03",
+        "V2-06",
+        "V2-18",
+        "V2-19",
+        "V2-08",
+        "V2-10",
+        "V2-25"
+      ],
+      "testTasks": [
+        "V2-03",
+        "V2-06",
+        "V2-18",
+        "V2-19",
+        "V2-08",
+        "V2-10",
+        "V2-24",
+        "V2-25",
+        "V2-27",
+        "V2-28",
+        "V2-29"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-SERVICE-02",
+      "expected": "Before enabling public registration, verify confirmation is disabled and complete signup/login/logout with a non-team email identifier without sending any account email or requiring SMTP. Verify the no-recovery notice/absent recovery flow, cross-user isolation and protected account deletion by reauthentication. No domain purchase, paid service or deployment is authorized by these requirements.",
+      "implementationTasks": [
+        "V2-03",
+        "V2-06",
+        "V2-18",
+        "V2-19",
+        "V2-08",
+        "V2-10",
+        "V2-25"
+      ],
+      "testTasks": [
+        "V2-03",
+        "V2-06",
+        "V2-18",
+        "V2-19",
+        "V2-08",
+        "V2-10",
+        "V2-24",
+        "V2-25",
+        "V2-27",
+        "V2-28",
+        "V2-29"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-PRIVACY-01",
+      "expected": "Lists/templates remain accessible to their owner after trips end, with season conversion under V2-AC-TRIP-04 rather than whole-list expiry. Individual deletion and account deletion remove the relevant active data; unrelated accounts remain intact.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-11",
+        "V2-30",
+        "V2-26"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-11",
+        "V2-30",
+        "V2-21",
+        "V2-24",
+        "V2-26",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-PRIVACY-02",
+      "expected": "Account deletion without successful reauthentication or explicit confirmation is rejected without data deletion. Cancel preserves the account. Confirmed successful deletion removes the authenticated account and all its active owned records and clears its browser state. Direct requests naming a different owner cannot delete that owner's data. Failures display an error and are not reported as success; retry behavior must not leak or resurrect data. Old credentials/sessions cannot access deleted account data through protected APIs.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-11",
+        "V2-30",
+        "V2-26"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-11",
+        "V2-30",
+        "V2-21",
+        "V2-24",
+        "V2-26",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-PRIVACY-03",
+      "expected": "After season cleanup, submitting an older draft or altered payload containing removed trip dates cannot restore them or overwrite the cleaned record. If restored provider/operator data is used, deleted accounts/records and overdue exact dates are suppressed/cleaned before access; failure keeps affected data unavailable. Validate using synthetic restored fixtures only, without creating production backup infrastructure. Export/backup/restore controls and endpoints are absent from the initial V2 product.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-11",
+        "V2-30",
+        "V2-26"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-11",
+        "V2-30",
+        "V2-21",
+        "V2-24",
+        "V2-26",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-UI-06",
+      "expected": "An empty list has 0% suitcase fill; 1 of 3 entries packed shows 33%, 2 of 3 shows 67%, and all entries packed shows 100%. Unchecking or changing the list updates fill to the recalculated progress, including decreases. Entry quantity does not weight fill. The suitcase and numeric percentage agree after restoration, duplication and regeneration; guest reload resets both. With reduced motion or WebGL unavailable, a static updated suitcase representation and the accessible numeric progress remain usable. The visual neither blocks keyboard input nor requires animation to understand packing state.",
+      "implementationTasks": [
+        "V2-22"
+      ],
+      "testTasks": [
+        "V2-22",
+        "V2-23",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-UI-07",
+      "expected": "Record and pass a release-candidate browser matrix for current/previous major desktop Chrome/Edge/Firefox/Safari and current mobile Safari/Chrome. At 320px and 1280px, all core controls remain reachable without horizontal scrolling. Decorative scene resources load separately and a failed/blocked visual import does not prevent checklist use. Record free-use license/notices for every adopted visual asset/component; no premium dependency is required.",
+      "implementationTasks": [
+        "V2-22"
+      ],
+      "testTasks": [
+        "V2-22",
+        "V2-23",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-UI-01",
+      "expected": "Saved lists are ordered by most recent update first and display trip dates when present. Templates are ordered alphabetically by title. Verify list ordering with different update timestamps and template ordering with distinct alphabetic titles. No additional sorting controls are required.",
+      "implementationTasks": [
+        "V2-13",
+        "V2-16",
+        "V2-22"
+      ],
+      "testTasks": [
+        "V2-13",
+        "V2-16",
+        "V2-22",
+        "V2-23",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-TEXT-01",
+      "expected": "After trimming, list and template title length is the number of Unicode code points, consistently in browser and database. A supplementary-plane emoji counts as one; a combining mark is a separate code point. Accept 100 code points and reject 101, including supplementary-character examples. No grapheme-counting library is needed. This resolves the counting detail in V2-AC-LIST-07 and V2-AC-TPL-06.",
+      "implementationTasks": [
+        "V2-07",
+        "V2-13",
+        "V2-15",
+        "V2-16",
+        "V2-22"
+      ],
+      "testTasks": [
+        "V2-07",
+        "V2-13",
+        "V2-15",
+        "V2-16",
+        "V2-22",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-UI-02",
+      "expected": "City search results display the city, region and country when supplied by the provider, allowing similarly named cities to be distinguished. Missing region data is omitted without inventing a value. Verify with same-name city results from different regions/countries.",
+      "implementationTasks": [
+        "V2-18",
+        "V2-13",
+        "V2-16",
+        "V2-22"
+      ],
+      "testTasks": [
+        "V2-18",
+        "V2-13",
+        "V2-16",
+        "V2-22",
+        "V2-23",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-UI-03",
+      "expected": "During list/template reads and city/weather lookups, show a textual loading status; on empty results show an explanation and reachable create/search-retry/manual-weather action as appropriate. No essential status depends on animation. Check loading, empty and failure states with keyboard and screen reader.",
+      "implementationTasks": [
+        "V2-05",
+        "V2-18",
+        "V2-19",
+        "V2-13",
+        "V2-16",
+        "V2-22"
+      ],
+      "testTasks": [
+        "V2-05",
+        "V2-18",
+        "V2-19",
+        "V2-13",
+        "V2-16",
+        "V2-22",
+        "V2-23",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-UI-04",
+      "expected": "Display calendar dates using the browser locale while storing travel dates without a time-of-day. Verify two browser locales and that timezone changes do not shift the displayed calendar day. Storage uses calendar dates, not timestamps representing midnight.",
+      "implementationTasks": [
+        "V2-05",
+        "V2-19",
+        "V2-13",
+        "V2-22"
+      ],
+      "testTasks": [
+        "V2-05",
+        "V2-19",
+        "V2-13",
+        "V2-22",
+        "V2-23",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-UI-05",
+      "expected": "Decorative transitions do not convey essential information. With reduced motion requested, disable movement/continuous animation, including the suitcase scene, while keeping an up-to-date static fill and usable controls. Verify both normal and reduced-motion settings.",
+      "implementationTasks": [
+        "V2-05",
+        "V2-19",
+        "V2-13",
+        "V2-22"
+      ],
+      "testTasks": [
+        "V2-05",
+        "V2-19",
+        "V2-13",
+        "V2-22",
+        "V2-23",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-SECURITY-01",
+      "expected": "With anonymous/A/B test sessions, no table/view/RPC/endpoint permits reading or changing another owner's lists, child items, templates, template items or import receipts. Test read/create/update/delete, guessed parent IDs, altered owner IDs and copy/application/import operations. Assert own-data positive controls and unchanged foreign data after denied operations. Access requires a live authenticated account, even for an unexpired token of a deleted account.",
+      "implementationTasks": [
+        "V2-03",
+        "V2-04",
+        "V2-06",
+        "V2-07",
+        "V2-08",
+        "V2-11",
+        "V2-16",
+        "V2-30",
+        "V2-25"
+      ],
+      "testTasks": [
+        "V2-03",
+        "V2-04",
+        "V2-06",
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-11",
+        "V2-16",
+        "V2-30",
+        "V2-21",
+        "V2-24",
+        "V2-25",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-SECURITY-02",
+      "expected": "Every user-owned table has RLS enabled; direct API routes cannot bypass revision checks, capacity limits, ownership or cleanup redaction. Test prohibited direct table DML/read paths as well as granted RPCs. Mutations are atomic: malformed input, duplicate normalized names, stale revision and quota violations leave no partial changes. Secret/service credentials and passwords are absent from shipped assets, application records and logs.",
+      "implementationTasks": [
+        "V2-03",
+        "V2-04",
+        "V2-06",
+        "V2-07",
+        "V2-08",
+        "V2-11",
+        "V2-16",
+        "V2-30",
+        "V2-25"
+      ],
+      "testTasks": [
+        "V2-03",
+        "V2-04",
+        "V2-06",
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-11",
+        "V2-16",
+        "V2-30",
+        "V2-21",
+        "V2-24",
+        "V2-25",
+        "V2-27",
+        "V2-28"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-ACCESS-01",
+      "expected": "Check WCAG 2.2 AA applicable criteria for forms/auth, city autocomplete, dialogs, status/error messages and checklist: labels and error association, visible keyboard focus, focus restoration, screen-reader announcements, contrast, password-manager operation and zoom/reflow. Record automated axe findings plus manual keyboard/screen-reader/contrast/zoom results; resolve applicable failures. A canvas/3D scene supplies no essential control or sole progress message.",
+      "implementationTasks": [
+        "V2-05",
+        "V2-10",
+        "V2-13",
+        "V2-16",
+        "V2-22"
+      ],
+      "testTasks": [
+        "V2-05",
+        "V2-10",
+        "V2-13",
+        "V2-16",
+        "V2-22",
+        "V2-23",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-RELIABILITY-01",
+      "expected": "Inject timeout/network/429/5xx/malformed/out-of-order city/weather responses and failed/expired-session cloud requests. Requests terminate or fail within the plan's bounded timeout/retry policy; stale responses cannot change another destination/account. No silent data loss, unbounded retries, automatic regeneration or paid fallback occurs. Show city retry, manual weather or Unsaved/error status as appropriate; core guest packing remains usable.",
+      "implementationTasks": [
+        "V2-18",
+        "V2-19",
+        "V2-12",
+        "V2-30"
+      ],
+      "testTasks": [
+        "V2-18",
+        "V2-19",
+        "V2-12",
+        "V2-30",
+        "V2-21",
+        "V2-24",
+        "V2-27"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-DEPLOY-01",
+      "expected": "Source and specification/constitution/plan/tasks are maintained in GitHub. A fresh approved checkout can run documented install/check/unit/integration/browser/build commands without production credentials for local tests. Publish only built application assets; source-only docs/tests/secrets are not served. Vercel serves a public HTTPS application URL, with working deep-link refresh and isolated preview services.",
+      "implementationTasks": [
+        "V2-03",
+        "V2-06",
+        "V2-25",
+        "V2-26"
+      ],
+      "testTasks": [
+        "V2-03",
+        "V2-06",
+        "V2-24",
+        "V2-25",
+        "V2-26",
+        "V2-27",
+        "V2-28",
+        "V2-29"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-DEPLOY-02",
+      "expected": "Before an authorized production push/merge, require passing relevant tests/check/build and reviewed AC evidence. An authorized main-branch update automatically produces the expected Vercel release at the stable URL. A controlled failed build, performed only with authorization, leaves the prior successful production deployment serving. Record commit, schema version, deployment ID and observed URL evidence.",
+      "implementationTasks": [
+        "V2-03",
+        "V2-25",
+        "V2-26"
+      ],
+      "testTasks": [
+        "V2-03",
+        "V2-24",
+        "V2-25",
+        "V2-26",
+        "V2-27",
+        "V2-28",
+        "V2-29"
+      ],
+      "featureVerification": "not tested"
+    },
+    {
+      "id": "V2-AC-DEPLOY-03",
+      "expected": "In isolated staging, verify clean/populated schema migration, old/new frontend compatibility where supported, and frontend rollback or forward-fix procedure without deleting user data. Database changes do not roll back with a frontend promotion. Block destructive migration without a separately approved safe approach. Do not add application backups/export/restore; conditional provider restore must satisfy V2-AC-PRIVACY-03 using synthetic fixture evidence before any such data is served.",
+      "implementationTasks": [
+        "V2-03",
+        "V2-25",
+        "V2-26"
+      ],
+      "testTasks": [
+        "V2-03",
+        "V2-24",
+        "V2-25",
+        "V2-26",
+        "V2-27",
+        "V2-28",
+        "V2-29"
+      ],
+      "featureVerification": "not tested"
+    }
+  ],
+  "requirementSections": [
+    {
+      "requirement": "Scope, exclusions and service cost",
+      "tasks": [
+        "V2-03",
+        "V2-06",
+        "V2-10",
+        "V2-11",
+        "V2-25",
+        "V2-27"
+      ]
+    },
+    {
+      "requirement": "Base/type/weather tables, editing and entry progress",
+      "tasks": [
+        "V2-04",
+        "V2-05",
+        "V2-17",
+        "V2-19",
+        "V2-20",
+        "V2-22"
+      ]
+    },
+    {
+      "requirement": "Guest memory, explicit transfer and legacy import",
+      "tasks": [
+        "V2-04",
+        "V2-05",
+        "V2-10",
+        "V2-13",
+        "V2-14"
+      ]
+    },
+    {
+      "requirement": "Dates, seasons, cleanup and reuse",
+      "tasks": [
+        "V2-17",
+        "V2-08",
+        "V2-13",
+        "V2-15",
+        "V2-30"
+      ]
+    },
+    {
+      "requirement": "Save boundaries, capacities, conflicts and templates",
+      "tasks": [
+        "V2-07",
+        "V2-08",
+        "V2-12",
+        "V2-13",
+        "V2-15",
+        "V2-16"
+      ]
+    },
+    {
+      "requirement": "Account lifecycle, privacy and trusted authorization",
+      "tasks": [
+        "V2-07",
+        "V2-08",
+        "V2-09",
+        "V2-10",
+        "V2-11",
+        "V2-30"
+      ]
+    },
+    {
+      "requirement": "City/forecast/laundry and provider failures",
+      "tasks": [
+        "V2-18",
+        "V2-19",
+        "V2-20",
+        "V2-21"
+      ]
+    },
+    {
+      "requirement": "Data contracts, IDs, normalization and migration",
+      "tasks": [
+        "V2-04",
+        "V2-07",
+        "V2-08",
+        "V2-14",
+        "V2-16",
+        "V2-30"
+      ]
+    },
+    {
+      "requirement": "Visual/license/accessibility/browser requirements",
+      "tasks": [
+        "V2-03",
+        "V2-05",
+        "V2-18",
+        "V2-19",
+        "V2-22",
+        "V2-23"
+      ]
+    },
+    {
+      "requirement": "GitHub/Vercel testing/preview/release/rollback",
+      "tasks": [
+        "V2-03",
+        "V2-06",
+        "V2-24",
+        "V2-25",
+        "V2-26",
+        "V2-27",
+        "V2-28",
+        "V2-29"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "V2-01",
+      "milestone": 0,
+      "dependencies": [],
+      "acceptanceCriteria": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "V2-AC-GUEST-01",
+        "V2-AC-GUEST-02",
+        "V2-AC-GUEST-03",
+        "V2-AC-IMPORT-01",
+        "V2-AC-IMPORT-02",
+        "V2-AC-IMPORT-03",
+        "V2-AC-AUTH-01",
+        "V2-AC-AUTH-02",
+        "V2-AC-AUTH-03",
+        "V2-AC-AUTH-04",
+        "V2-AC-AUTH-05",
+        "V2-AC-AUTH-06",
+        "V2-AC-LIST-01",
+        "V2-AC-LIST-02",
+        "V2-AC-LIST-03",
+        "V2-AC-LIST-04",
+        "V2-AC-LIST-05",
+        "V2-AC-LIST-06",
+        "V2-AC-LIST-07",
+        "V2-AC-LIST-08",
+        "V2-AC-DUP-01",
+        "V2-AC-DUP-02",
+        "V2-AC-DUP-03",
+        "V2-AC-TPL-01",
+        "V2-AC-TPL-02",
+        "V2-AC-TPL-03",
+        "V2-AC-TPL-04",
+        "V2-AC-TPL-05",
+        "V2-AC-TPL-06",
+        "V2-AC-TPL-07",
+        "V2-AC-TPL-08",
+        "V2-AC-TPL-09",
+        "V2-AC-TRIP-01",
+        "V2-AC-CITY-01",
+        "V2-AC-TRIP-02",
+        "V2-AC-TRIP-06",
+        "V2-AC-WEATHER-01",
+        "V2-AC-WEATHER-02",
+        "V2-AC-WEATHER-03",
+        "V2-AC-WEATHER-04",
+        "V2-AC-LAUNDRY-01",
+        "V2-AC-LAUNDRY-02",
+        "V2-AC-LAUNDRY-03",
+        "V2-AC-TRIP-03",
+        "V2-AC-TRIP-04",
+        "V2-AC-TRIP-05",
+        "V2-AC-TRIP-07",
+        "V2-AC-SERVICE-01",
+        "V2-AC-SERVICE-02",
+        "V2-AC-PRIVACY-01",
+        "V2-AC-PRIVACY-02",
+        "V2-AC-PRIVACY-03",
+        "V2-AC-UI-06",
+        "V2-AC-UI-07",
+        "V2-AC-UI-01",
+        "V2-AC-TEXT-01",
+        "V2-AC-UI-02",
+        "V2-AC-UI-03",
+        "V2-AC-UI-04",
+        "V2-AC-UI-05",
+        "V2-AC-SECURITY-01",
+        "V2-AC-SECURITY-02",
+        "V2-AC-ACCESS-01",
+        "V2-AC-RELIABILITY-01",
+        "V2-AC-DEPLOY-01",
+        "V2-AC-DEPLOY-02",
+        "V2-AC-DEPLOY-03"
+      ]
+    },
+    {
+      "id": "V2-02",
+      "milestone": 0,
+      "dependencies": [
+        "V2-01"
+      ],
+      "acceptanceCriteria": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12"
+      ]
+    },
+    {
+      "id": "V2-03",
+      "milestone": 1,
+      "dependencies": [
+        "V2-02"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-DEPLOY-01",
+        "V2-AC-DEPLOY-02",
+        "V2-AC-DEPLOY-03",
+        "V2-AC-SERVICE-01",
+        "V2-AC-SERVICE-02",
+        "V2-AC-SECURITY-01",
+        "V2-AC-SECURITY-02"
+      ]
+    },
+    {
+      "id": "V2-04",
+      "milestone": 1,
+      "dependencies": [
+        "V2-03"
+      ],
+      "acceptanceCriteria": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "V2-AC-GUEST-01",
+        "V2-AC-GUEST-02",
+        "V2-AC-GUEST-03",
+        "V2-AC-SECURITY-01",
+        "V2-AC-SECURITY-02"
+      ]
+    },
+    {
+      "id": "V2-17",
+      "milestone": 1,
+      "dependencies": [
+        "V2-04"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-TRIP-01",
+        "V2-AC-TRIP-02",
+        "V2-AC-TRIP-03",
+        "V2-AC-TRIP-04",
+        "V2-AC-TRIP-05",
+        "V2-AC-TRIP-06",
+        "V2-AC-TRIP-07",
+        "V2-AC-LIST-02"
+      ]
+    },
+    {
+      "id": "V2-05",
+      "milestone": 1,
+      "dependencies": [
+        "V2-04",
+        "V2-17"
+      ],
+      "acceptanceCriteria": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "V2-AC-GUEST-01",
+        "V2-AC-GUEST-02",
+        "V2-AC-GUEST-03",
+        "V2-AC-ACCESS-01",
+        "V2-AC-UI-03",
+        "V2-AC-UI-04",
+        "V2-AC-UI-05"
+      ]
+    },
+    {
+      "id": "V2-06",
+      "milestone": 2,
+      "dependencies": [
+        "V2-03",
+        "V2-05"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-SERVICE-01",
+        "V2-AC-SERVICE-02",
+        "V2-AC-SECURITY-01",
+        "V2-AC-SECURITY-02",
+        "V2-AC-DEPLOY-01"
+      ]
+    },
+    {
+      "id": "V2-18",
+      "milestone": 2,
+      "dependencies": [
+        "V2-06",
+        "V2-17",
+        "V2-05"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-CITY-01",
+        "V2-AC-TRIP-01",
+        "V2-AC-UI-02",
+        "V2-AC-UI-03",
+        "V2-AC-RELIABILITY-01",
+        "V2-AC-SERVICE-01",
+        "V2-AC-SERVICE-02"
+      ]
+    },
+    {
+      "id": "V2-19",
+      "milestone": 2,
+      "dependencies": [
+        "V2-18",
+        "V2-17",
+        "V2-06"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-WEATHER-01",
+        "V2-AC-WEATHER-02",
+        "V2-AC-WEATHER-03",
+        "V2-AC-WEATHER-04",
+        "V2-AC-RELIABILITY-01",
+        "V2-AC-SERVICE-01",
+        "V2-AC-SERVICE-02",
+        "V2-AC-UI-03",
+        "V2-AC-UI-04",
+        "V2-AC-UI-05",
+        "AC-05"
+      ]
+    },
+    {
+      "id": "V2-20",
+      "milestone": 2,
+      "dependencies": [
+        "V2-17",
+        "V2-19"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-LAUNDRY-01",
+        "V2-AC-LAUNDRY-02",
+        "V2-AC-LAUNDRY-03",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-08",
+        "V2-AC-TPL-02"
+      ]
+    },
+    {
+      "id": "V2-07",
+      "milestone": 2,
+      "dependencies": [
+        "V2-06",
+        "V2-04",
+        "V2-17",
+        "V2-19",
+        "V2-20"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-LIST-01",
+        "V2-AC-LIST-02",
+        "V2-AC-LIST-03",
+        "V2-AC-LIST-04",
+        "V2-AC-LIST-05",
+        "V2-AC-LIST-06",
+        "V2-AC-LIST-07",
+        "V2-AC-LIST-08",
+        "V2-AC-TPL-01",
+        "V2-AC-TPL-02",
+        "V2-AC-TPL-03",
+        "V2-AC-TPL-04",
+        "V2-AC-TPL-05",
+        "V2-AC-TPL-06",
+        "V2-AC-TPL-07",
+        "V2-AC-TPL-08",
+        "V2-AC-TPL-09",
+        "V2-AC-TRIP-01",
+        "V2-AC-TRIP-02",
+        "V2-AC-TRIP-03",
+        "V2-AC-TRIP-04",
+        "V2-AC-TRIP-05",
+        "V2-AC-TRIP-06",
+        "V2-AC-TRIP-07",
+        "V2-AC-LAUNDRY-01",
+        "V2-AC-LAUNDRY-02",
+        "V2-AC-LAUNDRY-03",
+        "V2-AC-IMPORT-01",
+        "V2-AC-IMPORT-02",
+        "V2-AC-IMPORT-03",
+        "V2-AC-TEXT-01",
+        "V2-AC-PRIVACY-01",
+        "V2-AC-PRIVACY-02",
+        "V2-AC-PRIVACY-03",
+        "V2-AC-SECURITY-01",
+        "V2-AC-SECURITY-02"
+      ]
+    },
+    {
+      "id": "V2-08",
+      "milestone": 2,
+      "dependencies": [
+        "V2-07"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-SECURITY-01",
+        "V2-AC-SECURITY-02",
+        "V2-AC-LIST-01",
+        "V2-AC-LIST-02",
+        "V2-AC-LIST-03",
+        "V2-AC-LIST-04",
+        "V2-AC-LIST-05",
+        "V2-AC-LIST-06",
+        "V2-AC-LIST-07",
+        "V2-AC-LIST-08",
+        "V2-AC-PRIVACY-01",
+        "V2-AC-PRIVACY-02",
+        "V2-AC-PRIVACY-03",
+        "V2-AC-IMPORT-01",
+        "V2-AC-IMPORT-02",
+        "V2-AC-IMPORT-03",
+        "V2-AC-DUP-01",
+        "V2-AC-DUP-02",
+        "V2-AC-DUP-03",
+        "V2-AC-TPL-01",
+        "V2-AC-TPL-02",
+        "V2-AC-TPL-03",
+        "V2-AC-TPL-04",
+        "V2-AC-TPL-05",
+        "V2-AC-TPL-06",
+        "V2-AC-TPL-07",
+        "V2-AC-TPL-08",
+        "V2-AC-TPL-09",
+        "V2-AC-TRIP-01",
+        "V2-AC-TRIP-02",
+        "V2-AC-TRIP-03",
+        "V2-AC-TRIP-04",
+        "V2-AC-TRIP-05",
+        "V2-AC-TRIP-06",
+        "V2-AC-TRIP-07",
+        "V2-AC-SERVICE-01",
+        "V2-AC-SERVICE-02"
+      ]
+    },
+    {
+      "id": "V2-09",
+      "milestone": 2,
+      "dependencies": [
+        "V2-08"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-SECURITY-01",
+        "V2-AC-SECURITY-02",
+        "V2-AC-PRIVACY-01",
+        "V2-AC-PRIVACY-02",
+        "V2-AC-PRIVACY-03",
+        "V2-AC-LIST-01",
+        "V2-AC-LIST-02",
+        "V2-AC-LIST-03",
+        "V2-AC-LIST-04",
+        "V2-AC-LIST-05",
+        "V2-AC-LIST-06",
+        "V2-AC-LIST-07",
+        "V2-AC-LIST-08",
+        "V2-AC-TPL-01",
+        "V2-AC-TPL-02",
+        "V2-AC-TPL-03",
+        "V2-AC-TPL-04",
+        "V2-AC-TPL-05",
+        "V2-AC-TPL-06",
+        "V2-AC-TPL-07",
+        "V2-AC-TPL-08",
+        "V2-AC-TPL-09",
+        "V2-AC-IMPORT-01",
+        "V2-AC-IMPORT-02",
+        "V2-AC-IMPORT-03",
+        "V2-AC-DUP-01",
+        "V2-AC-DUP-02",
+        "V2-AC-DUP-03"
+      ]
+    },
+    {
+      "id": "V2-10",
+      "milestone": 2,
+      "dependencies": [
+        "V2-09",
+        "V2-05",
+        "V2-06"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-AUTH-01",
+        "V2-AC-AUTH-02",
+        "V2-AC-AUTH-03",
+        "V2-AC-AUTH-04",
+        "V2-AC-AUTH-05",
+        "V2-AC-AUTH-06",
+        "V2-AC-GUEST-01",
+        "V2-AC-GUEST-02",
+        "V2-AC-GUEST-03",
+        "V2-AC-ACCESS-01",
+        "V2-AC-SERVICE-01",
+        "V2-AC-SERVICE-02"
+      ]
+    },
+    {
+      "id": "V2-11",
+      "milestone": 2,
+      "dependencies": [
+        "V2-10",
+        "V2-08"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-AUTH-04",
+        "V2-AC-AUTH-05",
+        "V2-AC-AUTH-06",
+        "V2-AC-PRIVACY-01",
+        "V2-AC-PRIVACY-02",
+        "V2-AC-PRIVACY-03",
+        "V2-AC-SECURITY-01",
+        "V2-AC-SECURITY-02",
+        "V2-AC-GUEST-01",
+        "V2-AC-GUEST-02",
+        "V2-AC-GUEST-03"
+      ]
+    },
+    {
+      "id": "V2-12",
+      "milestone": 3,
+      "dependencies": [
+        "V2-11",
+        "V2-08",
+        "V2-19",
+        "V2-20"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-LIST-01",
+        "V2-AC-LIST-02",
+        "V2-AC-LIST-03",
+        "V2-AC-LIST-04",
+        "V2-AC-LIST-05",
+        "V2-AC-LIST-06",
+        "V2-AC-LIST-07",
+        "V2-AC-LIST-08",
+        "V2-AC-AUTH-04",
+        "V2-AC-AUTH-05",
+        "V2-AC-AUTH-06",
+        "V2-AC-RELIABILITY-01",
+        "V2-AC-WEATHER-04",
+        "V2-AC-LAUNDRY-01",
+        "V2-AC-LAUNDRY-02",
+        "V2-AC-LAUNDRY-03"
+      ]
+    },
+    {
+      "id": "V2-13",
+      "milestone": 3,
+      "dependencies": [
+        "V2-12",
+        "V2-18",
+        "V2-19",
+        "V2-20"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-LIST-01",
+        "V2-AC-LIST-02",
+        "V2-AC-LIST-03",
+        "V2-AC-LIST-04",
+        "V2-AC-LIST-05",
+        "V2-AC-LIST-06",
+        "V2-AC-LIST-07",
+        "V2-AC-LIST-08",
+        "V2-AC-TRIP-01",
+        "V2-AC-TRIP-02",
+        "V2-AC-TRIP-03",
+        "V2-AC-TRIP-04",
+        "V2-AC-TRIP-05",
+        "V2-AC-TRIP-06",
+        "V2-AC-TRIP-07",
+        "V2-AC-WEATHER-01",
+        "V2-AC-WEATHER-02",
+        "V2-AC-WEATHER-03",
+        "V2-AC-WEATHER-04",
+        "V2-AC-LAUNDRY-01",
+        "V2-AC-LAUNDRY-02",
+        "V2-AC-LAUNDRY-03",
+        "V2-AC-CITY-01",
+        "V2-AC-GUEST-01",
+        "V2-AC-GUEST-02",
+        "V2-AC-GUEST-03",
+        "V2-AC-UI-01",
+        "V2-AC-UI-02",
+        "V2-AC-UI-03",
+        "V2-AC-UI-04",
+        "V2-AC-UI-05",
+        "V2-AC-TEXT-01",
+        "V2-AC-ACCESS-01",
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12"
+      ]
+    },
+    {
+      "id": "V2-14",
+      "milestone": 3,
+      "dependencies": [
+        "V2-13",
+        "V2-08",
+        "V2-04"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-IMPORT-01",
+        "V2-AC-IMPORT-02",
+        "V2-AC-IMPORT-03",
+        "V2-AC-GUEST-01",
+        "V2-AC-GUEST-02",
+        "V2-AC-GUEST-03",
+        "V2-AC-AUTH-06",
+        "V2-AC-LIST-01",
+        "V2-AC-LIST-02",
+        "V2-AC-LIST-03",
+        "V2-AC-LIST-04",
+        "V2-AC-LIST-05",
+        "V2-AC-LIST-06",
+        "V2-AC-LIST-07",
+        "V2-AC-LIST-08"
+      ]
+    },
+    {
+      "id": "V2-15",
+      "milestone": 3,
+      "dependencies": [
+        "V2-13",
+        "V2-14",
+        "V2-17"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-DUP-01",
+        "V2-AC-DUP-02",
+        "V2-AC-DUP-03",
+        "V2-AC-LIST-01",
+        "V2-AC-LIST-02",
+        "V2-AC-LIST-03",
+        "V2-AC-LIST-04",
+        "V2-AC-LIST-05",
+        "V2-AC-LIST-06",
+        "V2-AC-LIST-07",
+        "V2-AC-LIST-08",
+        "V2-AC-TRIP-01",
+        "V2-AC-TRIP-02",
+        "V2-AC-TRIP-03",
+        "V2-AC-TRIP-04",
+        "V2-AC-TRIP-05",
+        "V2-AC-TRIP-06",
+        "V2-AC-TRIP-07",
+        "V2-AC-TEXT-01"
+      ]
+    },
+    {
+      "id": "V2-16",
+      "milestone": 3,
+      "dependencies": [
+        "V2-13",
+        "V2-20",
+        "V2-08"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-TPL-01",
+        "V2-AC-TPL-02",
+        "V2-AC-TPL-03",
+        "V2-AC-TPL-04",
+        "V2-AC-TPL-05",
+        "V2-AC-TPL-06",
+        "V2-AC-TPL-07",
+        "V2-AC-TPL-08",
+        "V2-AC-TPL-09",
+        "V2-AC-LIST-01",
+        "V2-AC-LIST-02",
+        "V2-AC-LIST-03",
+        "V2-AC-LIST-04",
+        "V2-AC-LIST-05",
+        "V2-AC-LIST-06",
+        "V2-AC-LIST-07",
+        "V2-AC-LIST-08",
+        "V2-AC-TEXT-01",
+        "V2-AC-SECURITY-01",
+        "V2-AC-SECURITY-02",
+        "V2-AC-ACCESS-01",
+        "V2-AC-UI-01",
+        "V2-AC-UI-02",
+        "V2-AC-UI-03"
+      ]
+    },
+    {
+      "id": "V2-30",
+      "milestone": 4,
+      "dependencies": [
+        "V2-13",
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-08",
+        "V2-11"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-TRIP-01",
+        "V2-AC-TRIP-02",
+        "V2-AC-TRIP-03",
+        "V2-AC-TRIP-04",
+        "V2-AC-TRIP-05",
+        "V2-AC-TRIP-06",
+        "V2-AC-TRIP-07",
+        "V2-AC-PRIVACY-01",
+        "V2-AC-PRIVACY-02",
+        "V2-AC-PRIVACY-03",
+        "V2-AC-SECURITY-01",
+        "V2-AC-SECURITY-02",
+        "V2-AC-RELIABILITY-01",
+        "V2-AC-LIST-01",
+        "V2-AC-LIST-02",
+        "V2-AC-LIST-03",
+        "V2-AC-LIST-04",
+        "V2-AC-LIST-05",
+        "V2-AC-LIST-06",
+        "V2-AC-LIST-07",
+        "V2-AC-LIST-08",
+        "V2-AC-DUP-01",
+        "V2-AC-DUP-02",
+        "V2-AC-DUP-03"
+      ]
+    },
+    {
+      "id": "V2-21",
+      "milestone": 4,
+      "dependencies": [
+        "V2-14",
+        "V2-15",
+        "V2-16",
+        "V2-30"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-RELIABILITY-01",
+        "V2-AC-SECURITY-01",
+        "V2-AC-SECURITY-02",
+        "V2-AC-PRIVACY-01",
+        "V2-AC-PRIVACY-02",
+        "V2-AC-PRIVACY-03",
+        "V2-AC-CITY-01",
+        "V2-AC-WEATHER-01",
+        "V2-AC-WEATHER-02",
+        "V2-AC-WEATHER-03",
+        "V2-AC-WEATHER-04",
+        "V2-AC-LIST-01",
+        "V2-AC-LIST-02",
+        "V2-AC-LIST-03",
+        "V2-AC-LIST-04",
+        "V2-AC-LIST-05",
+        "V2-AC-LIST-06",
+        "V2-AC-LIST-07",
+        "V2-AC-LIST-08",
+        "V2-AC-IMPORT-01",
+        "V2-AC-IMPORT-02",
+        "V2-AC-IMPORT-03",
+        "V2-AC-AUTH-01",
+        "V2-AC-AUTH-02",
+        "V2-AC-AUTH-03",
+        "V2-AC-AUTH-04",
+        "V2-AC-AUTH-05",
+        "V2-AC-AUTH-06"
+      ]
+    },
+    {
+      "id": "V2-22",
+      "milestone": 5,
+      "dependencies": [
+        "V2-13",
+        "V2-16",
+        "V2-30",
+        "V2-21"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-UI-01",
+        "V2-AC-UI-02",
+        "V2-AC-UI-03",
+        "V2-AC-UI-04",
+        "V2-AC-UI-05",
+        "V2-AC-UI-06",
+        "V2-AC-UI-07",
+        "V2-AC-ACCESS-01",
+        "V2-AC-TEXT-01",
+        "AC-08"
+      ]
+    },
+    {
+      "id": "V2-23",
+      "milestone": 5,
+      "dependencies": [
+        "V2-22",
+        "V2-21"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-ACCESS-01",
+        "V2-AC-UI-01",
+        "V2-AC-UI-02",
+        "V2-AC-UI-03",
+        "V2-AC-UI-04",
+        "V2-AC-UI-05",
+        "V2-AC-UI-06",
+        "V2-AC-UI-07",
+        "AC-10"
+      ]
+    },
+    {
+      "id": "V2-24",
+      "milestone": 5,
+      "dependencies": [
+        "V2-23",
+        "V2-09",
+        "V2-30"
+      ],
+      "acceptanceCriteria": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "V2-AC-GUEST-01",
+        "V2-AC-GUEST-02",
+        "V2-AC-GUEST-03",
+        "V2-AC-IMPORT-01",
+        "V2-AC-IMPORT-02",
+        "V2-AC-IMPORT-03",
+        "V2-AC-AUTH-01",
+        "V2-AC-AUTH-02",
+        "V2-AC-AUTH-03",
+        "V2-AC-AUTH-04",
+        "V2-AC-AUTH-05",
+        "V2-AC-AUTH-06",
+        "V2-AC-LIST-01",
+        "V2-AC-LIST-02",
+        "V2-AC-LIST-03",
+        "V2-AC-LIST-04",
+        "V2-AC-LIST-05",
+        "V2-AC-LIST-06",
+        "V2-AC-LIST-07",
+        "V2-AC-LIST-08",
+        "V2-AC-DUP-01",
+        "V2-AC-DUP-02",
+        "V2-AC-DUP-03",
+        "V2-AC-TPL-01",
+        "V2-AC-TPL-02",
+        "V2-AC-TPL-03",
+        "V2-AC-TPL-04",
+        "V2-AC-TPL-05",
+        "V2-AC-TPL-06",
+        "V2-AC-TPL-07",
+        "V2-AC-TPL-08",
+        "V2-AC-TPL-09",
+        "V2-AC-TRIP-01",
+        "V2-AC-CITY-01",
+        "V2-AC-TRIP-02",
+        "V2-AC-TRIP-06",
+        "V2-AC-WEATHER-01",
+        "V2-AC-WEATHER-02",
+        "V2-AC-WEATHER-03",
+        "V2-AC-WEATHER-04",
+        "V2-AC-LAUNDRY-01",
+        "V2-AC-LAUNDRY-02",
+        "V2-AC-LAUNDRY-03",
+        "V2-AC-TRIP-03",
+        "V2-AC-TRIP-04",
+        "V2-AC-TRIP-05",
+        "V2-AC-TRIP-07",
+        "V2-AC-SERVICE-01",
+        "V2-AC-SERVICE-02",
+        "V2-AC-PRIVACY-01",
+        "V2-AC-PRIVACY-02",
+        "V2-AC-PRIVACY-03",
+        "V2-AC-UI-06",
+        "V2-AC-UI-07",
+        "V2-AC-UI-01",
+        "V2-AC-TEXT-01",
+        "V2-AC-UI-02",
+        "V2-AC-UI-03",
+        "V2-AC-UI-04",
+        "V2-AC-UI-05",
+        "V2-AC-SECURITY-01",
+        "V2-AC-SECURITY-02",
+        "V2-AC-ACCESS-01",
+        "V2-AC-RELIABILITY-01",
+        "V2-AC-DEPLOY-01",
+        "V2-AC-DEPLOY-02",
+        "V2-AC-DEPLOY-03"
+      ]
+    },
+    {
+      "id": "V2-25",
+      "milestone": 6,
+      "dependencies": [
+        "V2-24",
+        "V2-03",
+        "V2-06"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-DEPLOY-01",
+        "V2-AC-DEPLOY-02",
+        "V2-AC-DEPLOY-03",
+        "V2-AC-SERVICE-01",
+        "V2-AC-SERVICE-02",
+        "V2-AC-SECURITY-01",
+        "V2-AC-SECURITY-02"
+      ]
+    },
+    {
+      "id": "V2-26",
+      "milestone": 6,
+      "dependencies": [
+        "V2-24",
+        "V2-25",
+        "V2-30",
+        "V2-14"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-DEPLOY-01",
+        "V2-AC-DEPLOY-02",
+        "V2-AC-DEPLOY-03",
+        "V2-AC-PRIVACY-01",
+        "V2-AC-PRIVACY-02",
+        "V2-AC-PRIVACY-03",
+        "V2-AC-IMPORT-01",
+        "V2-AC-IMPORT-02",
+        "V2-AC-IMPORT-03"
+      ]
+    },
+    {
+      "id": "V2-27",
+      "milestone": 6,
+      "dependencies": [
+        "V2-24",
+        "V2-25",
+        "V2-26"
+      ],
+      "acceptanceCriteria": [
+        "AC-01",
+        "AC-02",
+        "AC-03",
+        "AC-04",
+        "AC-05",
+        "AC-06",
+        "AC-07",
+        "AC-08",
+        "AC-09",
+        "AC-10",
+        "AC-11",
+        "AC-12",
+        "V2-AC-GUEST-01",
+        "V2-AC-GUEST-02",
+        "V2-AC-GUEST-03",
+        "V2-AC-IMPORT-01",
+        "V2-AC-IMPORT-02",
+        "V2-AC-IMPORT-03",
+        "V2-AC-AUTH-01",
+        "V2-AC-AUTH-02",
+        "V2-AC-AUTH-03",
+        "V2-AC-AUTH-04",
+        "V2-AC-AUTH-05",
+        "V2-AC-AUTH-06",
+        "V2-AC-LIST-01",
+        "V2-AC-LIST-02",
+        "V2-AC-LIST-03",
+        "V2-AC-LIST-04",
+        "V2-AC-LIST-05",
+        "V2-AC-LIST-06",
+        "V2-AC-LIST-07",
+        "V2-AC-LIST-08",
+        "V2-AC-DUP-01",
+        "V2-AC-DUP-02",
+        "V2-AC-DUP-03",
+        "V2-AC-TPL-01",
+        "V2-AC-TPL-02",
+        "V2-AC-TPL-03",
+        "V2-AC-TPL-04",
+        "V2-AC-TPL-05",
+        "V2-AC-TPL-06",
+        "V2-AC-TPL-07",
+        "V2-AC-TPL-08",
+        "V2-AC-TPL-09",
+        "V2-AC-TRIP-01",
+        "V2-AC-CITY-01",
+        "V2-AC-TRIP-02",
+        "V2-AC-TRIP-06",
+        "V2-AC-WEATHER-01",
+        "V2-AC-WEATHER-02",
+        "V2-AC-WEATHER-03",
+        "V2-AC-WEATHER-04",
+        "V2-AC-LAUNDRY-01",
+        "V2-AC-LAUNDRY-02",
+        "V2-AC-LAUNDRY-03",
+        "V2-AC-TRIP-03",
+        "V2-AC-TRIP-04",
+        "V2-AC-TRIP-05",
+        "V2-AC-TRIP-07",
+        "V2-AC-SERVICE-01",
+        "V2-AC-SERVICE-02",
+        "V2-AC-PRIVACY-01",
+        "V2-AC-PRIVACY-02",
+        "V2-AC-PRIVACY-03",
+        "V2-AC-UI-06",
+        "V2-AC-UI-07",
+        "V2-AC-UI-01",
+        "V2-AC-TEXT-01",
+        "V2-AC-UI-02",
+        "V2-AC-UI-03",
+        "V2-AC-UI-04",
+        "V2-AC-UI-05",
+        "V2-AC-SECURITY-01",
+        "V2-AC-SECURITY-02",
+        "V2-AC-ACCESS-01",
+        "V2-AC-RELIABILITY-01",
+        "V2-AC-DEPLOY-01",
+        "V2-AC-DEPLOY-02",
+        "V2-AC-DEPLOY-03"
+      ]
+    },
+    {
+      "id": "V2-28",
+      "milestone": 6,
+      "dependencies": [
+        "V2-27"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-DEPLOY-01",
+        "V2-AC-DEPLOY-02",
+        "V2-AC-DEPLOY-03",
+        "V2-AC-SERVICE-01",
+        "V2-AC-SERVICE-02",
+        "V2-AC-SECURITY-01",
+        "V2-AC-SECURITY-02",
+        "V2-AC-PRIVACY-01",
+        "V2-AC-PRIVACY-02",
+        "V2-AC-PRIVACY-03",
+        "V2-AC-AUTH-01",
+        "V2-AC-AUTH-02",
+        "V2-AC-AUTH-03",
+        "V2-AC-AUTH-04",
+        "V2-AC-AUTH-05",
+        "V2-AC-AUTH-06",
+        "V2-AC-LIST-01",
+        "V2-AC-LIST-02",
+        "V2-AC-LIST-03",
+        "V2-AC-LIST-04",
+        "V2-AC-LIST-05",
+        "V2-AC-LIST-06",
+        "V2-AC-LIST-07",
+        "V2-AC-LIST-08",
+        "V2-AC-GUEST-01",
+        "V2-AC-GUEST-02",
+        "V2-AC-GUEST-03"
+      ]
+    },
+    {
+      "id": "V2-29",
+      "milestone": 6,
+      "dependencies": [
+        "V2-28"
+      ],
+      "acceptanceCriteria": [
+        "V2-AC-DEPLOY-01",
+        "V2-AC-DEPLOY-02",
+        "V2-AC-DEPLOY-03",
+        "V2-AC-SERVICE-01",
+        "V2-AC-SERVICE-02"
+      ]
+    }
+  ]
+}

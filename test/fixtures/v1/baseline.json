@@ -1,0 +1,3610 @@
+{
+  "capturedDate": "2026-12-06",
+  "baseCommit": "52f52bf66190b23a1e0d4f5e57bbd16fb26c8643",
+  "purpose": "Frozen V1 reference only; V2 guest persistence is intentionally different.",
+  "sourceHashes": {
+    "package.json": "54a27982c5f49e46c60ef35d2adfefb433762ec0f6910e53192f7a746e6ef9d3",
+    "public/app.js": "664798cfd044e33cabe9bcf9c6c215faf9e32b48273d15cbc95dcf34d313e8d7",
+    "public/domain.js": "750320b1b035049bc535d61a38a206a5913f647fa646974526e617e6ed63ea84",
+    "public/favicon.svg": "82b04ff0a477177b81dd9ecfc09c799c7a1c7691f72f02ee91373353cca957c9",
+    "public/index.html": "01ff07c6036ded5c9df0581a10060daadeeea06b67564d0a1e0c106ecde4030d",
+    "public/storage.js": "41c9bbac65bd07105d8fea27cb8a1c337981d383bacdd930c792b67c8926114e",
+    "public/styles.css": "0cbcce064e211255d2af523942073cab4f8865c6d2ed8b9e3d51a7476c4c92a9",
+    "scripts/serve.js": "998886bc35685b4bfb928cdf9636529e6d288a49a841a41f6a6c818c116f003f",
+    "test/app.test.js": "15a9f40e1b0db2408f12fc8c8b62c21f0745851e234dee96ef7c55e561b4f5f5",
+    "test/domain.test.js": "4a735af89787e6ad6e73692b6d76f74e4f6eb2c395b42d13040a689fc95b0d9a",
+    "test/static.test.js": "a3fbcb803746804049d4e1d0ce375403a1b88b9711bfa24ae7ad4d5740d4ae36",
+    "test/storage.test.js": "22c44bdec07a0bb3b95fe738ce8f090e7cdf0483b7a13feb00c009d3a46be75d",
+    "vercel.json": "8beaef11377eec92e91ae1640217c1aa5ae4019ecd71614e44a281a11bcfb65b"
+  },
+  "recommendations": [
+    {
+      "inputs": {
+        "durationDays": 1,
+        "tripType": "Beach",
+        "weather": "Hot"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Lightweight shirts",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-swimsuit",
+          "name": "Swimsuit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "swimsuit"
+        },
+        {
+          "id": "generated-sunscreen",
+          "name": "Sunscreen",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "sunscreen"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 1,
+        "tripType": "Beach",
+        "weather": "Mild"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-swimsuit",
+          "name": "Swimsuit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "swimsuit"
+        },
+        {
+          "id": "generated-light-jacket",
+          "name": "Light jacket",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "light-jacket"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 1,
+        "tripType": "Beach",
+        "weather": "Cold"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-swimsuit",
+          "name": "Swimsuit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "swimsuit"
+        },
+        {
+          "id": "generated-warm-coat",
+          "name": "Warm coat",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "warm-coat"
+        },
+        {
+          "id": "generated-gloves",
+          "name": "Gloves (pair)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "gloves"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 1,
+        "tripType": "City",
+        "weather": "Hot"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Lightweight shirts",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-walking-shoes",
+          "name": "Comfortable walking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "walking-shoes"
+        },
+        {
+          "id": "generated-sunscreen",
+          "name": "Sunscreen",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "sunscreen"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 1,
+        "tripType": "City",
+        "weather": "Mild"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-walking-shoes",
+          "name": "Comfortable walking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "walking-shoes"
+        },
+        {
+          "id": "generated-light-jacket",
+          "name": "Light jacket",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "light-jacket"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 1,
+        "tripType": "City",
+        "weather": "Cold"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-walking-shoes",
+          "name": "Comfortable walking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "walking-shoes"
+        },
+        {
+          "id": "generated-warm-coat",
+          "name": "Warm coat",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "warm-coat"
+        },
+        {
+          "id": "generated-gloves",
+          "name": "Gloves (pair)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "gloves"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 1,
+        "tripType": "Hiking",
+        "weather": "Hot"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Lightweight shirts",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-hiking-shoes",
+          "name": "Hiking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "hiking-shoes"
+        },
+        {
+          "id": "generated-water-bottle",
+          "name": "Reusable water bottle",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "water-bottle"
+        },
+        {
+          "id": "generated-sunscreen",
+          "name": "Sunscreen",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "sunscreen"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 1,
+        "tripType": "Hiking",
+        "weather": "Mild"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-hiking-shoes",
+          "name": "Hiking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "hiking-shoes"
+        },
+        {
+          "id": "generated-water-bottle",
+          "name": "Reusable water bottle",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "water-bottle"
+        },
+        {
+          "id": "generated-light-jacket",
+          "name": "Light jacket",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "light-jacket"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 1,
+        "tripType": "Hiking",
+        "weather": "Cold"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-hiking-shoes",
+          "name": "Hiking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "hiking-shoes"
+        },
+        {
+          "id": "generated-water-bottle",
+          "name": "Reusable water bottle",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "water-bottle"
+        },
+        {
+          "id": "generated-warm-coat",
+          "name": "Warm coat",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "warm-coat"
+        },
+        {
+          "id": "generated-gloves",
+          "name": "Gloves (pair)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "gloves"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 1,
+        "tripType": "Business",
+        "weather": "Hot"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Lightweight shirts",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-formal-outfit",
+          "name": "Formal outfit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "formal-outfit"
+        },
+        {
+          "id": "generated-sunscreen",
+          "name": "Sunscreen",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "sunscreen"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 1,
+        "tripType": "Business",
+        "weather": "Mild"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-formal-outfit",
+          "name": "Formal outfit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "formal-outfit"
+        },
+        {
+          "id": "generated-light-jacket",
+          "name": "Light jacket",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "light-jacket"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 1,
+        "tripType": "Business",
+        "weather": "Cold"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-formal-outfit",
+          "name": "Formal outfit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "formal-outfit"
+        },
+        {
+          "id": "generated-warm-coat",
+          "name": "Warm coat",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "warm-coat"
+        },
+        {
+          "id": "generated-gloves",
+          "name": "Gloves (pair)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "gloves"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 3,
+        "tripType": "Beach",
+        "weather": "Hot"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Lightweight shirts",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-swimsuit",
+          "name": "Swimsuit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "swimsuit"
+        },
+        {
+          "id": "generated-sunscreen",
+          "name": "Sunscreen",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "sunscreen"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 3,
+        "tripType": "Beach",
+        "weather": "Mild"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-swimsuit",
+          "name": "Swimsuit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "swimsuit"
+        },
+        {
+          "id": "generated-light-jacket",
+          "name": "Light jacket",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "light-jacket"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 3,
+        "tripType": "Beach",
+        "weather": "Cold"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-swimsuit",
+          "name": "Swimsuit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "swimsuit"
+        },
+        {
+          "id": "generated-warm-coat",
+          "name": "Warm coat",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "warm-coat"
+        },
+        {
+          "id": "generated-gloves",
+          "name": "Gloves (pair)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "gloves"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 3,
+        "tripType": "City",
+        "weather": "Hot"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Lightweight shirts",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-walking-shoes",
+          "name": "Comfortable walking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "walking-shoes"
+        },
+        {
+          "id": "generated-sunscreen",
+          "name": "Sunscreen",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "sunscreen"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 3,
+        "tripType": "City",
+        "weather": "Mild"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-walking-shoes",
+          "name": "Comfortable walking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "walking-shoes"
+        },
+        {
+          "id": "generated-light-jacket",
+          "name": "Light jacket",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "light-jacket"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 3,
+        "tripType": "City",
+        "weather": "Cold"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-walking-shoes",
+          "name": "Comfortable walking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "walking-shoes"
+        },
+        {
+          "id": "generated-warm-coat",
+          "name": "Warm coat",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "warm-coat"
+        },
+        {
+          "id": "generated-gloves",
+          "name": "Gloves (pair)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "gloves"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 3,
+        "tripType": "Hiking",
+        "weather": "Hot"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Lightweight shirts",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-hiking-shoes",
+          "name": "Hiking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "hiking-shoes"
+        },
+        {
+          "id": "generated-water-bottle",
+          "name": "Reusable water bottle",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "water-bottle"
+        },
+        {
+          "id": "generated-sunscreen",
+          "name": "Sunscreen",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "sunscreen"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 3,
+        "tripType": "Hiking",
+        "weather": "Mild"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-hiking-shoes",
+          "name": "Hiking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "hiking-shoes"
+        },
+        {
+          "id": "generated-water-bottle",
+          "name": "Reusable water bottle",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "water-bottle"
+        },
+        {
+          "id": "generated-light-jacket",
+          "name": "Light jacket",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "light-jacket"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 3,
+        "tripType": "Hiking",
+        "weather": "Cold"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-hiking-shoes",
+          "name": "Hiking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "hiking-shoes"
+        },
+        {
+          "id": "generated-water-bottle",
+          "name": "Reusable water bottle",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "water-bottle"
+        },
+        {
+          "id": "generated-warm-coat",
+          "name": "Warm coat",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "warm-coat"
+        },
+        {
+          "id": "generated-gloves",
+          "name": "Gloves (pair)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "gloves"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 3,
+        "tripType": "Business",
+        "weather": "Hot"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Lightweight shirts",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-formal-outfit",
+          "name": "Formal outfit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "formal-outfit"
+        },
+        {
+          "id": "generated-sunscreen",
+          "name": "Sunscreen",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "sunscreen"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 3,
+        "tripType": "Business",
+        "weather": "Mild"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-formal-outfit",
+          "name": "Formal outfit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "formal-outfit"
+        },
+        {
+          "id": "generated-light-jacket",
+          "name": "Light jacket",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "light-jacket"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 3,
+        "tripType": "Business",
+        "weather": "Cold"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 3,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-formal-outfit",
+          "name": "Formal outfit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "formal-outfit"
+        },
+        {
+          "id": "generated-warm-coat",
+          "name": "Warm coat",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "warm-coat"
+        },
+        {
+          "id": "generated-gloves",
+          "name": "Gloves (pair)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "gloves"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 30,
+        "tripType": "Beach",
+        "weather": "Hot"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Lightweight shirts",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-swimsuit",
+          "name": "Swimsuit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "swimsuit"
+        },
+        {
+          "id": "generated-sunscreen",
+          "name": "Sunscreen",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "sunscreen"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 30,
+        "tripType": "Beach",
+        "weather": "Mild"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-swimsuit",
+          "name": "Swimsuit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "swimsuit"
+        },
+        {
+          "id": "generated-light-jacket",
+          "name": "Light jacket",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "light-jacket"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 30,
+        "tripType": "Beach",
+        "weather": "Cold"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-swimsuit",
+          "name": "Swimsuit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "swimsuit"
+        },
+        {
+          "id": "generated-warm-coat",
+          "name": "Warm coat",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "warm-coat"
+        },
+        {
+          "id": "generated-gloves",
+          "name": "Gloves (pair)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "gloves"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 30,
+        "tripType": "City",
+        "weather": "Hot"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Lightweight shirts",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-walking-shoes",
+          "name": "Comfortable walking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "walking-shoes"
+        },
+        {
+          "id": "generated-sunscreen",
+          "name": "Sunscreen",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "sunscreen"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 30,
+        "tripType": "City",
+        "weather": "Mild"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-walking-shoes",
+          "name": "Comfortable walking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "walking-shoes"
+        },
+        {
+          "id": "generated-light-jacket",
+          "name": "Light jacket",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "light-jacket"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 30,
+        "tripType": "City",
+        "weather": "Cold"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-walking-shoes",
+          "name": "Comfortable walking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "walking-shoes"
+        },
+        {
+          "id": "generated-warm-coat",
+          "name": "Warm coat",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "warm-coat"
+        },
+        {
+          "id": "generated-gloves",
+          "name": "Gloves (pair)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "gloves"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 30,
+        "tripType": "Hiking",
+        "weather": "Hot"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Lightweight shirts",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-hiking-shoes",
+          "name": "Hiking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "hiking-shoes"
+        },
+        {
+          "id": "generated-water-bottle",
+          "name": "Reusable water bottle",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "water-bottle"
+        },
+        {
+          "id": "generated-sunscreen",
+          "name": "Sunscreen",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "sunscreen"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 30,
+        "tripType": "Hiking",
+        "weather": "Mild"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-hiking-shoes",
+          "name": "Hiking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "hiking-shoes"
+        },
+        {
+          "id": "generated-water-bottle",
+          "name": "Reusable water bottle",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "water-bottle"
+        },
+        {
+          "id": "generated-light-jacket",
+          "name": "Light jacket",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "light-jacket"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 30,
+        "tripType": "Hiking",
+        "weather": "Cold"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-hiking-shoes",
+          "name": "Hiking shoes",
+          "category": "Footwear",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "hiking-shoes"
+        },
+        {
+          "id": "generated-water-bottle",
+          "name": "Reusable water bottle",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "water-bottle"
+        },
+        {
+          "id": "generated-warm-coat",
+          "name": "Warm coat",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "warm-coat"
+        },
+        {
+          "id": "generated-gloves",
+          "name": "Gloves (pair)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "gloves"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 30,
+        "tripType": "Business",
+        "weather": "Hot"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Lightweight shirts",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-formal-outfit",
+          "name": "Formal outfit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "formal-outfit"
+        },
+        {
+          "id": "generated-sunscreen",
+          "name": "Sunscreen",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "sunscreen"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 30,
+        "tripType": "Business",
+        "weather": "Mild"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-formal-outfit",
+          "name": "Formal outfit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "formal-outfit"
+        },
+        {
+          "id": "generated-light-jacket",
+          "name": "Light jacket",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "light-jacket"
+        }
+      ]
+    },
+    {
+      "inputs": {
+        "durationDays": 30,
+        "tripType": "Business",
+        "weather": "Cold"
+      },
+      "items": [
+        {
+          "id": "generated-shirts",
+          "name": "Shirts",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "shirts"
+        },
+        {
+          "id": "generated-socks",
+          "name": "Socks (pairs)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "socks"
+        },
+        {
+          "id": "generated-underwear",
+          "name": "Underwear (sets)",
+          "category": "Clothing",
+          "quantity": 30,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "underwear"
+        },
+        {
+          "id": "generated-toothbrush",
+          "name": "Toothbrush",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothbrush"
+        },
+        {
+          "id": "generated-toothpaste",
+          "name": "Toothpaste",
+          "category": "Toiletries",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "toothpaste"
+        },
+        {
+          "id": "generated-travel-documents",
+          "name": "Travel documents",
+          "category": "Documents",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "travel-documents"
+        },
+        {
+          "id": "generated-phone-charger",
+          "name": "Phone charger",
+          "category": "Accessories",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "phone-charger"
+        },
+        {
+          "id": "generated-formal-outfit",
+          "name": "Formal outfit",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "formal-outfit"
+        },
+        {
+          "id": "generated-warm-coat",
+          "name": "Warm coat",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "warm-coat"
+        },
+        {
+          "id": "generated-gloves",
+          "name": "Gloves (pair)",
+          "category": "Clothing",
+          "quantity": 1,
+          "isPacked": false,
+          "source": "generated",
+          "recommendationKey": "gloves"
+        }
+      ]
+    }
+  ],
+  "snapshots": [
+    {
+      "name": "initial",
+      "state": {
+        "schemaVersion": 1,
+        "formInputs": {
+          "durationDays": null,
+          "tripType": null,
+          "weather": null
+        },
+        "generatedFor": null,
+        "items": []
+      },
+      "progress": 0
+    },
+    {
+      "name": "edited-custom-removal-packed-independent-inputs",
+      "state": {
+        "schemaVersion": 1,
+        "formInputs": {
+          "durationDays": 7,
+          "tripType": "Beach",
+          "weather": "Mild"
+        },
+        "generatedFor": {
+          "durationDays": 5,
+          "tripType": "Hiking",
+          "weather": "Cold"
+        },
+        "items": [
+          {
+            "id": "generated-socks",
+            "name": "Socks (pairs)",
+            "category": "Clothing",
+            "quantity": 5,
+            "isPacked": true,
+            "source": "generated",
+            "recommendationKey": "socks"
+          },
+          {
+            "id": "generated-underwear",
+            "name": "Underwear (sets)",
+            "category": "Clothing",
+            "quantity": 5,
+            "isPacked": false,
+            "source": "generated",
+            "recommendationKey": "underwear"
+          },
+          {
+            "id": "generated-toothbrush",
+            "name": "Toothbrush",
+            "category": "Toiletries",
+            "quantity": 1,
+            "isPacked": false,
+            "source": "generated",
+            "recommendationKey": "toothbrush"
+          },
+          {
+            "id": "generated-toothpaste",
+            "name": "Toothpaste",
+            "category": "Toiletries",
+            "quantity": 1,
+            "isPacked": false,
+            "source": "generated",
+            "recommendationKey": "toothpaste"
+          },
+          {
+            "id": "generated-travel-documents",
+            "name": "Travel documents",
+            "category": "Documents",
+            "quantity": 1,
+            "isPacked": false,
+            "source": "generated",
+            "recommendationKey": "travel-documents"
+          },
+          {
+            "id": "generated-phone-charger",
+            "name": "Phone charger",
+            "category": "Accessories",
+            "quantity": 1,
+            "isPacked": false,
+            "source": "generated",
+            "recommendationKey": "phone-charger"
+          },
+          {
+            "id": "generated-hiking-shoes",
+            "name": "Hiking shoes",
+            "category": "Footwear",
+            "quantity": 1,
+            "isPacked": false,
+            "source": "generated",
+            "recommendationKey": "hiking-shoes"
+          },
+          {
+            "id": "generated-water-bottle",
+            "name": "Reusable water bottle",
+            "category": "Accessories",
+            "quantity": 1,
+            "isPacked": false,
+            "source": "generated",
+            "recommendationKey": "water-bottle"
+          },
+          {
+            "id": "generated-warm-coat",
+            "name": "Warm coat",
+            "category": "Clothing",
+            "quantity": 1,
+            "isPacked": false,
+            "source": "generated",
+            "recommendationKey": "warm-coat"
+          },
+          {
+            "id": "generated-gloves",
+            "name": "Gloves (pair)",
+            "category": "Clothing",
+            "quantity": 1,
+            "isPacked": false,
+            "source": "generated",
+            "recommendationKey": "gloves"
+          },
+          {
+            "id": "custom-baseline-book",
+            "name": "<Book>",
+            "category": "Accessories",
+            "quantity": 2,
+            "isPacked": false,
+            "source": "custom",
+            "recommendationKey": null
+          }
+        ]
+      },
+      "progress": 9
+    },
+    {
+      "name": "generated-empty",
+      "state": {
+        "schemaVersion": 1,
+        "formInputs": {
+          "durationDays": 3,
+          "tripType": "City",
+          "weather": "Hot"
+        },
+        "generatedFor": {
+          "durationDays": 3,
+          "tripType": "City",
+          "weather": "Hot"
+        },
+        "items": []
+      },
+      "progress": 0
+    }
+  ],
+  "invalidRawSnapshots": [
+    "{",
+    "null",
+    "[]",
+    "{}",
+    "{\"schemaVersion\":99,\"formInputs\":{\"durationDays\":null,\"tripType\":null,\"weather\":null},\"generatedFor\":null,\"items\":[]}"
+  ]
+}

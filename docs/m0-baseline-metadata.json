@@ -1,0 +1,8 @@
+{
+  "date": "2026-12-06",
+  "baseCommit": "52f52bf66190b23a1e0d4f5e57bbd16fb26c8643",
+  "historicalTaskSha256": "26ae34b44c7fb1495c4ad41de5d46895155335dd0707a1c8711d7b4d64836145",
+  "scope": "M0 reconciliation and V1 baseline validation only; no feature implementation",
+  "expectedCriteria": 79,
+  "expectedTasks": 30
+}
